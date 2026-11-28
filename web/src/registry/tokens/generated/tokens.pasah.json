@@ -6424,6 +6424,28 @@
 		"isSufficient": false
 	},
 	{
+		"id": "asset::pasah::50001051",
+		"type": "asset",
+		"chainId": "pasah",
+		"assetId": 50001051,
+		"symbol": "tUSD",
+		"decimals": 6,
+		"name": "Pro Terms dollar (test)",
+		"verified": false,
+		"isSufficient": false
+	},
+	{
+		"id": "asset::pasah::50001052",
+		"type": "asset",
+		"chainId": "pasah",
+		"assetId": 50001052,
+		"symbol": "CWFC",
+		"decimals": 6,
+		"name": "Calder Wharf supporter token (test)",
+		"verified": false,
+		"isSufficient": false
+	},
+	{
 		"id": "asset::pasah::6",
 		"type": "asset",
 		"chainId": "pasah",
@@ -6840,6 +6862,26 @@
 		"type": "pool-asset",
 		"chainId": "pasah",
 		"poolAssetId": 23,
+		"symbol": "",
+		"decimals": 0,
+		"name": "",
+		"isSufficient": false
+	},
+	{
+		"id": "pool-asset::pasah::24",
+		"type": "pool-asset",
+		"chainId": "pasah",
+		"poolAssetId": 24,
+		"symbol": "",
+		"decimals": 0,
+		"name": "",
+		"isSufficient": false
+	},
+	{
+		"id": "pool-asset::pasah::25",
+		"type": "pool-asset",
+		"chainId": "pasah",
+		"poolAssetId": 25,
 		"symbol": "",
 		"decimals": 0,
 		"name": "",
