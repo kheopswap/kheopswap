@@ -29,7 +29,7 @@
 	"keywords": [],
 	"author": "Kheops",
 	"license": "AGPL",
-	"packageManager": "pnpm@12.23.0",
+	"packageManager": "pnpm@12.24.0",
 	"devDependencies": {
 		"@biomejs/biome": "^2.6.9",
 		"knip": "^6.48.0",
