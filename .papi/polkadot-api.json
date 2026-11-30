@@ -12,7 +12,7 @@
       "wsUrl": "wss://rpc-asset-hub-kusama.luckyfriday.io",
       "metadata": ".papi/scale/kah.scale",
       "genesis": "0x48239ef607d7928874027a43a67689209727dfb3d3dc5e5b03a39bdc2eda771a",
-      "codeHash": "0x47a96e37c8d822ee6bac40abd4a1b59b07acda0a1b07128e5e217971734ae7e8"
+      "codeHash": "0x1dc91aadeb5f79c2dee2b8c16869fa743c0f5b67265d7ddfe414805dbe622a25"
     },
     "wah": {
       "wsUrl": "wss://westend-asset-hub-rpc.polkadot.io",
@@ -42,7 +42,7 @@
       "wsUrl": "wss://kusama-people-rpc.polkadot.io",
       "metadata": ".papi/scale/kpeople.scale",
       "genesis": "0xc1af4cb4eb3918e5db15086c0cc5ec17fb334f728b7c65dd44bfe1e174ff8b3f",
-      "codeHash": "0xdb71c74579b7edff0c4550132e0c66cf34fcddb5514d2227256cb80a6de04052"
+      "codeHash": "0xa422c42a6367e6e986cf9860c6dfb3ca167285ef27fa03cb2527703a1cffb15a"
     },
     "wpeople": {
       "wsUrl": "wss://westend-people-rpc.polkadot.io",
