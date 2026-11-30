@@ -121,7 +121,7 @@ const kusamaAssetHubEvm = defineEthereumNetwork({
 	id: "420420418",
 	name: "Kusama Asset Hub",
 	symbol: "KSM",
-	http: ["https://kusama-asset-hub-eth-rpc.polkadot.io"],
+	http: ["https://eth-rpc-kusama.polkadot.io"],
 });
 
 const westendAssetHubEvm = defineEthereumNetwork({
