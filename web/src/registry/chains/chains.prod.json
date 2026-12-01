@@ -27,7 +27,7 @@
 			"wss://asset-hub-kusama-rpc.n.dwellir.com"
 		],
 		"evmChainId": 420420418,
-		"evmRpcUrl": ["https://kusama-asset-hub-eth-rpc.polkadot.io"],
+		"evmRpcUrl": ["https://eth-rpc-kusama.polkadot.io"],
 		"evmBlockExplorers": [
 			"https://blockscout-kusama-asset-hub.parity-chains-scw.parity.io/"
 		],
