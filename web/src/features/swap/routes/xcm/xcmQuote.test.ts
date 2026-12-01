@@ -1016,7 +1016,7 @@ describe("between the Polkadot and Kusama Asset Hubs", () => {
 			ksmKusamaToPolkadot,
 			"native::kah",
 			KSM_ON_PAH,
-			99671577600n,
+			99684458686n,
 		],
 		[
 			"KSM to Kusama",
@@ -1030,7 +1030,7 @@ describe("between the Polkadot and Kusama Asset Hubs", () => {
 			dotPolkadotToKusama,
 			"native::pah",
 			DOT_ON_KAH,
-			9996915064n,
+			9996938688n,
 		],
 		[
 			"DOT to Polkadot",
