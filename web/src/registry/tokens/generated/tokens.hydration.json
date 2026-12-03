@@ -994,6 +994,17 @@
 		"isSufficient": true
 	},
 	{
+		"id": "hydration-asset::hydration::105",
+		"type": "hydration-asset",
+		"chainId": "hydration",
+		"assetId": 105,
+		"symbol": "3-Pool-MRL",
+		"decimals": 18,
+		"name": "3-Pool-MRL",
+		"verified": false,
+		"isSufficient": true
+	},
+	{
 		"id": "hydration-asset::hydration::11",
 		"type": "hydration-asset",
 		"chainId": "hydration",
