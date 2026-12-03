@@ -4,22 +4,18 @@ import { parseTokenId } from "../registry/tokens/helpers";
 import type { TokenId } from "../registry/tokens/types";
 import { useRelayChains } from "../state/relay";
 
-type UseTokenChainProps<T extends TokenId | null | undefined> = {
-	tokenId: T;
-};
-
-type UseTokenChainResult<T> = T extends TokenId ? Chain : null;
-
-export const useTokenChain = <T extends TokenId | null | undefined>({
+export const useTokenChain = ({
 	tokenId,
-}: UseTokenChainProps<T>): UseTokenChainResult<T> => {
+}: {
+	tokenId: TokenId | null | undefined;
+}): Chain | undefined => {
 	const { allChains, bridgedAssetHub } = useRelayChains();
 
 	return useMemo(() => {
-		if (!tokenId) return null as UseTokenChainResult<T>;
-		const parsed = parseTokenId(tokenId);
+		if (!tokenId) return undefined;
+		const { chainId } = parseTokenId(tokenId);
 		return [...allChains, bridgedAssetHub].find(
-			(chain) => chain?.id === parsed.chainId,
-		) as UseTokenChainResult<T>;
+			(chain) => chain?.id === chainId,
+		);
 	}, [allChains, bridgedAssetHub, tokenId]);
 };

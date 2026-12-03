@@ -16,8 +16,8 @@ import {
 import { useNativeToken } from "../../hooks/useNativeToken";
 import { useOpenClose } from "../../hooks/useOpenClose";
 import { usePoolByTokenId } from "../../hooks/usePoolByTokenId";
-import { useTokenChain } from "../../hooks/useTokenChain";
 import { useTokenInfo } from "../../hooks/useTokenInfo";
+import { getChainById } from "../../registry/chains/chains";
 import type { DisplayProperty } from "../../registry/tokens/helpers";
 import { getTokenDisplayProperties } from "../../registry/tokens/helpers";
 import type {
@@ -175,7 +175,7 @@ const AssetsPalletInfoRows: FC<{
 	tokenInfo: TokenInfoAssetsPallet | undefined;
 	isLoading: boolean;
 }> = ({ token, tokenInfo, isLoading }) => {
-	const chain = useTokenChain({ tokenId: token.id });
+	const chain = getChainById(token.chainId);
 
 	return (
 		<>
@@ -207,7 +207,7 @@ const AssetsPalletInfoRows: FC<{
 					<AddressDisplay
 						address={tokenInfo.owner}
 						url={getBlockExplorerUrl(
-							chain?.blockExplorerUrl,
+							chain.blockExplorerUrl,
 							tokenInfo.owner,
 							"account",
 						)}
@@ -223,7 +223,7 @@ const AssetsPalletInfoRows: FC<{
 					<AddressDisplay
 						address={tokenInfo.admin}
 						url={getBlockExplorerUrl(
-							chain?.blockExplorerUrl,
+							chain.blockExplorerUrl,
 							tokenInfo.admin,
 							"account",
 						)}
@@ -237,7 +237,7 @@ const AssetsPalletInfoRows: FC<{
 					<AddressDisplay
 						address={tokenInfo.issuer}
 						url={getBlockExplorerUrl(
-							chain?.blockExplorerUrl,
+							chain.blockExplorerUrl,
 							tokenInfo.issuer,
 							"account",
 						)}
@@ -251,7 +251,7 @@ const AssetsPalletInfoRows: FC<{
 					<AddressDisplay
 						address={tokenInfo.freezer}
 						url={getBlockExplorerUrl(
-							chain?.blockExplorerUrl,
+							chain.blockExplorerUrl,
 							tokenInfo.freezer,
 							"account",
 						)}
@@ -403,7 +403,7 @@ export const TokenDetails: FC<{ row: PortfolioRowData }> = ({ row }) => {
 	const { assetHub } = useRelayChains();
 	const nativeToken = useNativeToken({ chain: assetHub });
 
-	const chain = useTokenChain({ tokenId: token.id });
+	const chain = getChainById(token.chainId);
 
 	const displayProps = useMemo(() => {
 		return getTokenDisplayProperties(token);
