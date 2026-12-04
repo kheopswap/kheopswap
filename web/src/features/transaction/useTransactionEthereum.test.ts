@@ -9,6 +9,7 @@ const wallet = vi.hoisted(() => ({
 	report: 0,
 	getChainId: vi.fn(async () => wallet.reportedChainId),
 	switchChain: vi.fn(async () => {}),
+	request: vi.fn(async () => null),
 }));
 
 vi.mock("../../hooks/useWalletAccount", () => {
@@ -27,6 +28,7 @@ vi.mock("../../hooks/useWalletAccount", () => {
 					client: {
 						getChainId: wallet.getChainId,
 						switchChain: wallet.switchChain,
+						request: wallet.request,
 					},
 				});
 			return accounts.get(key);
@@ -44,10 +46,8 @@ vi.mock("../../hooks/useNativeToken", () => ({
 	useNativeToken: () => ({ symbol: "DOT" }),
 }));
 
-const renderEthereum = () =>
-	renderHook(() =>
-		useTransactionEthereum({ signer: "ethereum:0x1", chainId: "pah" }),
-	);
+const renderEthereum = (chainId: "pah" | "kah" | "wah" = "pah") =>
+	renderHook(() => useTransactionEthereum({ signer: "ethereum:0x1", chainId }));
 
 const targetChainId = () => renderEthereum().result.current.targetEvmChainId;
 
@@ -128,5 +128,42 @@ describe("useTransactionEthereum network mismatch", () => {
 			false,
 		);
 		expect(wallet.getChainId).not.toHaveBeenCalled();
+	});
+});
+
+describe("useTransactionEthereum adding the network to the wallet", () => {
+	beforeEach(() => {
+		wallet.chainId = 1;
+		wallet.isPlaceholder = false;
+		wallet.request.mockClear();
+		wallet.switchChain
+			.mockReset()
+			.mockRejectedValueOnce(new Error("Unrecognized chain"));
+	});
+
+	it("sends the chain's block explorer", async () => {
+		const { result } = renderEthereum("kah");
+		await act(() => result.current.onSwitchEthereumNetwork());
+
+		expect(wallet.request).toHaveBeenCalledWith({
+			method: "wallet_addEthereumChain",
+			params: [
+				expect.objectContaining({
+					blockExplorerUrls: ["https://blockscout-kusama.polkadot.io/"],
+				}),
+			],
+		});
+	});
+
+	it("leaves out the block explorers of a chain that has none", async () => {
+		const { result } = renderEthereum("wah");
+		await act(() => result.current.onSwitchEthereumNetwork());
+
+		expect(wallet.request).toHaveBeenCalledWith({
+			method: "wallet_addEthereumChain",
+			params: [
+				expect.not.objectContaining({ blockExplorerUrls: expect.anything() }),
+			],
+		});
 	});
 });

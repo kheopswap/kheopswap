@@ -163,7 +163,9 @@ export const useTransactionEthereum = ({
 							chainId: `0x${targetEvmChainId.toString(16)}`,
 							chainName: chain?.name ?? `Chain ${targetEvmChainId}`,
 							rpcUrls: chain?.evmRpcUrl ?? [],
-							blockExplorerUrls: chain?.evmBlockExplorers ?? [],
+							blockExplorerUrls: chain?.evmBlockExplorers?.length
+								? chain.evmBlockExplorers
+								: undefined,
 							nativeCurrency: {
 								name: nativeToken?.symbol ?? "Native Token",
 								symbol: nativeToken?.symbol ?? "UNIT",

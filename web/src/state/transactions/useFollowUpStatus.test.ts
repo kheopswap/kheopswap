@@ -39,4 +39,19 @@ describe("useFollowUpStatus", () => {
 
 		expect(result.current.blockExplorerUrl).toBe(url);
 	});
+
+	it.each([
+		["kah", "https://blockscout-kusama.polkadot.io/tx/0x01"],
+		["wah", null],
+	])("links an ethereum account's transaction on %s to %s", (chainId, url) => {
+		const { result } = renderHook(() =>
+			useFollowUpStatus({
+				...followUp,
+				account: { ...followUp.account, platform: "ethereum" },
+				feeToken: { id: `native::${chainId}`, chainId },
+			} as FollowUpData),
+		);
+
+		expect(result.current.blockExplorerUrl).toBe(url);
+	});
 });

@@ -30,16 +30,10 @@ const registryLinks = [
 		`https://blockscout.polkadot.io/tx/${hash}`,
 	],
 	[
-		"https://blockscout-kusama-asset-hub.parity-chains-scw.parity.io/",
+		"https://blockscout-kusama.polkadot.io/",
 		"tx",
 		hash,
-		`https://blockscout-kusama-asset-hub.parity-chains-scw.parity.io/tx/${hash}`,
-	],
-	[
-		"https://blockscout-asset-hub.parity-chains-scw.parity.io",
-		"tx",
-		hash,
-		`https://blockscout-asset-hub.parity-chains-scw.parity.io/tx/${hash}`,
+		`https://blockscout-kusama.polkadot.io/tx/${hash}`,
 	],
 	[
 		"https://blockscout-testnet.polkadot.io/",

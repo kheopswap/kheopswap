@@ -28,9 +28,7 @@
 		],
 		"evmChainId": 420420418,
 		"evmRpcUrl": ["https://eth-rpc-kusama.polkadot.io"],
-		"evmBlockExplorers": [
-			"https://blockscout-kusama-asset-hub.parity-chains-scw.parity.io/"
-		],
+		"evmBlockExplorers": ["https://blockscout-kusama.polkadot.io/"],
 		"relay": "kusama",
 		"paraId": 1000,
 		"logo": "./img/chains/kah.svg",
@@ -46,9 +44,7 @@
 		],
 		"evmChainId": 420420421,
 		"evmRpcUrl": ["https://westend-asset-hub-eth-rpc.polkadot.io"],
-		"evmBlockExplorers": [
-			"https://blockscout-asset-hub.parity-chains-scw.parity.io"
-		],
+		"evmBlockExplorers": [],
 		"relay": "westend",
 		"paraId": 1000,
 		"logo": "./img/chains/wah.svg",
