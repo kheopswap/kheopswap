@@ -6446,6 +6446,50 @@
 		"isSufficient": false
 	},
 	{
+		"id": "asset::pasah::50001068",
+		"type": "asset",
+		"chainId": "pasah",
+		"assetId": 50001068,
+		"symbol": "PINT",
+		"decimals": 6,
+		"name": "PSMINT",
+		"verified": false,
+		"isSufficient": false
+	},
+	{
+		"id": "asset::pasah::50001069",
+		"type": "asset",
+		"chainId": "pasah",
+		"assetId": 50001069,
+		"symbol": "PE12",
+		"decimals": 12,
+		"name": "PSMEXT12",
+		"verified": false,
+		"isSufficient": false
+	},
+	{
+		"id": "asset::pasah::50001070",
+		"type": "asset",
+		"chainId": "pasah",
+		"assetId": 50001070,
+		"symbol": "PE31",
+		"decimals": 31,
+		"name": "PSMEXT31",
+		"verified": false,
+		"isSufficient": false
+	},
+	{
+		"id": "asset::pasah::50001074",
+		"type": "asset",
+		"chainId": "pasah",
+		"assetId": 50001074,
+		"symbol": "PDS",
+		"decimals": 6,
+		"name": "PSMDUST",
+		"verified": false,
+		"isSufficient": false
+	},
+	{
 		"id": "asset::pasah::6",
 		"type": "asset",
 		"chainId": "pasah",
