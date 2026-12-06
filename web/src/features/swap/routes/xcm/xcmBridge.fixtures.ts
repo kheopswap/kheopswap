@@ -167,7 +167,7 @@ export const ksmKusamaToPolkadot: BridgeTransferFixture = {
 								type: "Complete",
 								value: {
 									used: {
-										ref_time: 293935000n,
+										ref_time: 290490000n,
 										proof_size: 6208n,
 									},
 								},
@@ -696,7 +696,7 @@ export const ksmKusamaToPolkadot: BridgeTransferFixture = {
 				type: "Complete",
 				value: {
 					used: {
-						ref_time: 403547000n,
+						ref_time: 425479000n,
 						proof_size: 15856n,
 					},
 				},
@@ -753,7 +753,25 @@ export const ksmKusamaToPolkadot: BridgeTransferFixture = {
 								},
 							},
 							who: "13R1jCReSA88A45FhMyGTUKtQF3HiSXEvV5Rz1CBcu9eNFVR",
-							amount: 315541314n,
+							amount: 299544367n,
+						},
+					},
+				},
+				{
+					type: "Revive",
+					value: {
+						type: "ContractEmitted",
+						value: {
+							contract: "0x0000000700000000000000000000000002200000",
+							data: new Uint8Array([
+								0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+								0, 0, 0, 0, 0, 0, 0, 17, 218, 175, 47,
+							]),
+							topics: [
+								"0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+								"0x0000000000000000000000000000000000000000000000000000000000000000",
+								"0x000000000000000000000000cdf600bcb8005dfb51d5b4a90b6b2455224cb6c0",
+							],
 						},
 					},
 				},
@@ -762,7 +780,7 @@ export const ksmKusamaToPolkadot: BridgeTransferFixture = {
 					value: {
 						type: "SwapCreditExecuted",
 						value: {
-							amount_in: 315541314n,
+							amount_in: 299544367n,
 							amount_out: 11996874n,
 							path: [
 								[
@@ -779,7 +797,7 @@ export const ksmKusamaToPolkadot: BridgeTransferFixture = {
 											},
 										},
 									},
-									315541314n,
+									299544367n,
 								],
 								[
 									{
@@ -814,7 +832,25 @@ export const ksmKusamaToPolkadot: BridgeTransferFixture = {
 								},
 							},
 							who: "13UVJyLnbVp9RBZYFwFGyDvVd1y27Tt8tkntv6Q7JVPhFsTB",
-							amount: 99684458686n,
+							amount: 99700455633n,
+						},
+					},
+				},
+				{
+					type: "Revive",
+					value: {
+						type: "ContractEmitted",
+						value: {
+							contract: "0x0000000700000000000000000000000002200000",
+							data: new Uint8Array([
+								0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+								0, 0, 0, 0, 0, 0, 23, 54, 156, 56, 209,
+							]),
+							topics: [
+								"0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+								"0x0000000000000000000000000000000000000000000000000000000000000000",
+								"0x0000000000000000000000008ddee436166f311ddeed36d714b08f512670d16e",
+							],
 						},
 					},
 				},
@@ -969,7 +1005,7 @@ export const ksmPolkadotToKusama: BridgeTransferFixture = {
 								type: "Complete",
 								value: {
 									used: {
-										ref_time: 407909000n,
+										ref_time: 427507000n,
 										proof_size: 3768n,
 									},
 								},
@@ -1471,7 +1507,7 @@ export const ksmPolkadotToKusama: BridgeTransferFixture = {
 				type: "Complete",
 				value: {
 					used: {
-						ref_time: 491255000n,
+						ref_time: 502562000n,
 						proof_size: 12432n,
 					},
 				},
@@ -1636,7 +1672,7 @@ export const dotPolkadotToKusama: BridgeTransferFixture = {
 								type: "Complete",
 								value: {
 									used: {
-										ref_time: 326094000n,
+										ref_time: 341157000n,
 										proof_size: 6208n,
 									},
 								},
@@ -2165,7 +2201,7 @@ export const dotPolkadotToKusama: BridgeTransferFixture = {
 				type: "Complete",
 				value: {
 					used: {
-						ref_time: 414245000n,
+						ref_time: 407339000n,
 						proof_size: 15856n,
 					},
 				},
@@ -2222,7 +2258,25 @@ export const dotPolkadotToKusama: BridgeTransferFixture = {
 								},
 							},
 							who: "HbJnJy2Jg81pAytZogkz1qCzfyQvgq9VCrLaL5jK79jdtLJ",
-							amount: 3061312n,
+							amount: 3027184n,
+						},
+					},
+				},
+				{
+					type: "Revive",
+					value: {
+						type: "ContractEmitted",
+						value: {
+							contract: "0x0000001200000000000000000000000002200000",
+							data: new Uint8Array([
+								0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+								0, 0, 0, 0, 0, 0, 0, 0, 46, 48, 240,
+							]),
+							topics: [
+								"0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+								"0x0000000000000000000000000000000000000000000000000000000000000000",
+								"0x000000000000000000000000aa9fd2a84ea6ff58b51bff870bf13c98f3bf37e2",
+							],
 						},
 					},
 				},
@@ -2231,7 +2285,7 @@ export const dotPolkadotToKusama: BridgeTransferFixture = {
 					value: {
 						type: "SwapCreditExecuted",
 						value: {
-							amount_in: 3061312n,
+							amount_in: 3027184n,
 							amount_out: 80837917n,
 							path: [
 								[
@@ -2248,7 +2302,7 @@ export const dotPolkadotToKusama: BridgeTransferFixture = {
 											},
 										},
 									},
-									3061312n,
+									3027184n,
 								],
 								[
 									{
@@ -2283,7 +2337,25 @@ export const dotPolkadotToKusama: BridgeTransferFixture = {
 								},
 							},
 							who: "FBeL7EHTcixza4wwMv4A3TEmL1pVgunDdqYZ2Sbm3uDtFjD",
-							amount: 9996938688n,
+							amount: 9996972816n,
+						},
+					},
+				},
+				{
+					type: "Revive",
+					value: {
+						type: "ContractEmitted",
+						value: {
+							contract: "0x0000001200000000000000000000000002200000",
+							data: new Uint8Array([
+								0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+								0, 0, 0, 0, 0, 0, 2, 83, 221, 179, 16,
+							]),
+							topics: [
+								"0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+								"0x0000000000000000000000000000000000000000000000000000000000000000",
+								"0x000000000000000000000000212c3fa69a14a404575cb93a895a5cc663f68681",
+							],
 						},
 					},
 				},
@@ -2438,7 +2510,7 @@ export const dotKusamaToPolkadot: BridgeTransferFixture = {
 								type: "Complete",
 								value: {
 									used: {
-										ref_time: 205143000n,
+										ref_time: 214199000n,
 										proof_size: 3675n,
 									},
 								},
@@ -2940,7 +3012,7 @@ export const dotKusamaToPolkadot: BridgeTransferFixture = {
 				type: "Complete",
 				value: {
 					used: {
-						ref_time: 692144000n,
+						ref_time: 723673000n,
 						proof_size: 12525n,
 					},
 				},
