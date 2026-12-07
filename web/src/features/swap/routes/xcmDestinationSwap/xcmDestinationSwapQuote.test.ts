@@ -327,3 +327,17 @@ describe("quoting a swap on Asset Hub of what Hydration sends", () => {
 		expect(hasTrappedAssets(usdtToPinkDust)).toBe(true);
 	});
 });
+
+describe("getDestinationSwapFee", () => {
+	it("prices the fee swap with the fee of the first pool", () => {
+		const firstPool = toPoolHops(usdtToDot)[0];
+		const getFeePlancks = (lpFee: number) =>
+			getDestinationSwapFee(
+				{ ...firstPool, lpFee },
+				usdtToDot.destinationFee.nativePlancks,
+			)?.plancks;
+		expect(getFeePlancks(20_000)).toBeGreaterThan(
+			getFeePlancks(3000) ?? Number.POSITIVE_INFINITY,
+		);
+	});
+});

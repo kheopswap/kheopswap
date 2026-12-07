@@ -92,4 +92,12 @@ describe("getPoolReserves$", () => {
 		expect(reserves).toBeNull();
 		expect(isLoading).toBe(true);
 	});
+
+	it("returns the fee of the pool it found", async () => {
+		const [first, second] = await Promise.all([
+			firstValueFrom(getPoolReserves$(NATIVE, ASSET)),
+			firstValueFrom(getPoolReserves$(NATIVE, ASSET_LOADING)),
+		]);
+		expect([first.lpFee, second.lpFee]).toEqual([3000, 10_000]);
+	});
 });
