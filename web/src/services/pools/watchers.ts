@@ -28,7 +28,7 @@ export const {
 
 const WATCHERS = new Map<ChainIdAssetHub, () => void>();
 
-const fetchAssetConvertionPools = async (
+export const fetchAssetConvertionPools = async (
 	chain: ChainAssetHub,
 	signal: AbortSignal,
 ) => {
