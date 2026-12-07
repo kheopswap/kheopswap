@@ -10,7 +10,6 @@ const isNativeInput = (path: AmmPath) =>
 
 export const getDestinationSwapFee = (
 	firstPool: PoolHop,
-	lpFee: number,
 	nativePlancks: bigint,
 ): DestinationSwapFee | null => {
 	const plancks = isNativeInput([firstPool])
@@ -19,7 +18,7 @@ export const getDestinationSwapFee = (
 				nativePlancks,
 				firstPool.reserveIn,
 				firstPool.reserveOut,
-				lpFee,
+				firstPool.lpFee,
 			);
 	return plancks === null ? null : { plancks, nativePlancks };
 };

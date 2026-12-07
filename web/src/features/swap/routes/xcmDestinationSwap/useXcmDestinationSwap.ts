@@ -11,11 +11,9 @@ import { getApi } from "../../../../papi/getApi";
 import { getTokenId } from "../../../../registry/tokens/helpers";
 import type { TokenAmount } from "../../../../registry/tokens/types";
 import { getXcmV5MultilocationFromTokenId } from "../../../../registry/utils/xcmMultiLocation";
-import { useRelayChains } from "../../../../state/relay";
 import type { AnyTransaction } from "../../../../types/transactions";
 import { safeQueryKeyPart } from "../../../../utils/safeQueryKeyPart";
 import { getHopInbound } from "../../../../utils/xcmHop";
-import { useAssetConvertionLPFee } from "../../useAssetConvertionLPFee";
 import type { XcmDestinationSwapRoute } from "../swapRoute";
 import { type AmmPathQuoteState, useAmmPathQuote } from "../useAmmPathQuote";
 import type { XcmDryRunBalances } from "../xcm/useXcmDryRunBalances";
@@ -153,26 +151,25 @@ export const useXcmDestinationSwap = ({
 		fakeCall,
 		balances,
 	});
-	const { assetHub } = useRelayChains();
-	const { data: lpFee } = useAssetConvertionLPFee({ chain: assetHub });
-	const firstPool = usePoolReservesByTokenIds({
-		tokenId1: route?.path[0].tokenIdIn,
-		tokenId2: route?.path[0].tokenIdOut,
-	});
+	const { data: firstPoolReserves, lpFee: firstPoolLpFee } =
+		usePoolReservesByTokenIds({
+			tokenId1: route?.path[0].tokenIdIn,
+			tokenId2: route?.path[0].tokenIdOut,
+		});
 	const fee = useMemo((): Parsed<DestinationSwapFee> | undefined => {
 		if (!route || !nativeFee.data) return undefined;
 		if (!nativeFee.data.success) return nativeFee.data;
-		if (lpFee === undefined || !firstPool.data) return undefined;
-		const [reserveIn, reserveOut] = firstPool.data;
+		if (!firstPoolReserves || typeof firstPoolLpFee !== "number")
+			return undefined;
+		const [reserveIn, reserveOut] = firstPoolReserves;
 		const value = getDestinationSwapFee(
-			{ ...route.path[0], reserveIn, reserveOut },
-			lpFee,
+			{ ...route.path[0], reserveIn, reserveOut, lpFee: firstPoolLpFee },
 			nativeFee.data.value,
 		);
 		return value
 			? { success: true, value }
 			: { success: false, failure: { kind: "destination-fee-unavailable" } };
-	}, [route, nativeFee.data, lpFee, firstPool.data]);
+	}, [route, nativeFee.data, firstPoolReserves, firstPoolLpFee]);
 	const feeValue = fee?.success ? fee.value : undefined;
 
 	const plancksIn = useMemo(

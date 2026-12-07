@@ -8,8 +8,9 @@ import type { Pool, PoolStorage } from "./types";
 // cleanup old keys
 localStorage.removeItem(getLocalStorageKey("pools"));
 localStorage.removeItem(getLocalStorageKey("pools::v2"));
+localStorage.removeItem(getLocalStorageKey("pools::v3"));
 
-const STORAGE_KEY = getLocalStorageKey("pools::v3");
+const STORAGE_KEY = getLocalStorageKey("pools::v4");
 
 /** Dictionary-backed store: ChainId → Pool[] */
 export type PoolsStoreData = Record<ChainId, Pool[]>;

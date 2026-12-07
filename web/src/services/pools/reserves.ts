@@ -90,13 +90,17 @@ export const getAssetHubPoolReserves$ = (
 export const getPoolReserves$ = (
 	tokenId1: TokenId | null | undefined,
 	tokenId2: TokenId | null | undefined,
-): Observable<{ reserves: [bigint, bigint] | null; isLoading: boolean }> =>
+): Observable<{
+	reserves: [bigint, bigint] | null;
+	lpFee: number | null;
+	isLoading: boolean;
+}> =>
 	getCachedObservable$(
 		"getPoolReserves$",
 		[tokenId1, tokenId2].join(","),
 		() => {
 			if (!tokenId1 || !tokenId2)
-				return of({ isLoading: false, reserves: null });
+				return of({ isLoading: false, reserves: null, lpFee: null });
 
 			const token1 = parseTokenId(tokenId1);
 			const chainId1 = token1.chainId;
@@ -106,6 +110,7 @@ export const getPoolReserves$ = (
 				return of({
 					isLoading: false,
 					reserves: null,
+					lpFee: null,
 				});
 
 			return combineLatest([getPool$(tokenId1, tokenId2)]).pipe(
@@ -115,11 +120,13 @@ export const getPoolReserves$ = (
 						return of({
 							isLoading,
 							reserves: null,
+							lpFee: null,
 						});
 
 					return getAssetHubPoolReserves$(pool).pipe(
 						map(({ reserves, isLoading }) => ({
 							isLoading,
+							lpFee: pool.lpFee,
 							reserves: reserves
 								? token1.type === "native"
 									? reserves // native to asset

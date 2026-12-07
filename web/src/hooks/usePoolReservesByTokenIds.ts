@@ -10,6 +10,7 @@ type UsePoolReservesByTokenIdsProps = {
 
 type UsePoolReservesByTokenIdsResult = {
 	data: [bigint, bigint] | null | undefined;
+	lpFee: number | null | undefined;
 	isLoading: boolean;
 };
 
@@ -17,13 +18,18 @@ const usePoolReserves = bindSerialized(
 	(tokenId1: TokenId | null, tokenId2: TokenId | null) =>
 		getPoolReserves$(tokenId1, tokenId2).pipe(
 			map(
-				({ reserves, isLoading }): UsePoolReservesByTokenIdsResult => ({
+				({ reserves, lpFee, isLoading }): UsePoolReservesByTokenIdsResult => ({
 					data: reserves,
+					lpFee,
 					isLoading,
 				}),
 			),
 		),
-	(): UsePoolReservesByTokenIdsResult => ({ data: undefined, isLoading: true }),
+	(): UsePoolReservesByTokenIdsResult => ({
+		data: undefined,
+		lpFee: undefined,
+		isLoading: true,
+	}),
 );
 
 export const usePoolReservesByTokenIds = ({

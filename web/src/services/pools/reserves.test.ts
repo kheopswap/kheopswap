@@ -17,6 +17,7 @@ const POOLS: Pool[] = [
 		poolAssetId: 0,
 		tokenIds: [NATIVE, ASSET],
 		owner: POOL_OWNER,
+		lpFee: 3000,
 	},
 	{
 		type: "asset-convertion",
@@ -24,6 +25,7 @@ const POOLS: Pool[] = [
 		poolAssetId: 1,
 		tokenIds: [NATIVE, ASSET_LOADING],
 		owner: POOL_OWNER,
+		lpFee: 10_000,
 	},
 ];
 

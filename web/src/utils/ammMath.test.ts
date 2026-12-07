@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
 	getAmmOutput,
-	getLpFeeUnit,
 	getMaxSwapAmount,
 	getMinAmountOut,
 	splitAppCommission,
@@ -9,12 +8,12 @@ import {
 
 describe("getAmmOutput", () => {
 	it("computes constant-product output with fee", () => {
-		// 1000 DOT in, 100_000 / 200_000 reserves, 3‰ LP fee
+		// 1000 DOT in, 100_000 / 200_000 reserves, 0.3% LP fee
 		const { amountOut, protocolCommission } = getAmmOutput(
 			1_000_000_000_000n, // 1000e10
 			100_000_000_000_000n, // 100_000e10
 			200_000_000_000_000n, // 200_000e10
-			3,
+			3000,
 		);
 		// amountOut must be less than the proportional 2000e10 due to fee + curve
 		expect(amountOut).toBeGreaterThan(0n);
@@ -31,39 +30,31 @@ describe("getAmmOutput", () => {
 			0,
 		);
 		// For equal reserves and 0 fee, 1 planck in should yield ~1 planck out (accounting for rounding)
-		expect(amountOut).toBe(0n); // integer division: 1*1000*1000000 / (1000000*1000 + 1*1000) = 999
-		// Actually let's be more precise:
-		// amountInWithFee = 1 * (1000 - 0) = 1000
-		// numerator = 1000 * 1_000_000 = 1_000_000_000
-		// denominator = 1_000_000 * 1000 + 1000 = 1_000_001_000
-		// result = 1_000_000_000 / 1_000_001_000 = 0 (integer division)
+		expect(amountOut).toBe(0n);
 		expect(protocolCommission).toBe(0n);
 	});
 
 	it("throws on zero reserves", () => {
-		expect(() => getAmmOutput(1000n, 0n, 100n, 3)).toThrow("No liquidity");
-		expect(() => getAmmOutput(1000n, 100n, 0n, 3)).toThrow("No liquidity");
-		expect(() => getAmmOutput(1000n, 0n, 0n, 3)).toThrow("No liquidity");
+		expect(() => getAmmOutput(1000n, 0n, 100n, 3000)).toThrow("No liquidity");
+		expect(() => getAmmOutput(1000n, 100n, 0n, 3000)).toThrow("No liquidity");
+		expect(() => getAmmOutput(1000n, 0n, 0n, 3000)).toThrow("No liquidity");
 	});
 
 	it("protocol commission matches fee fraction", () => {
-		// With lpFee = 30 (3%), commission should be 3% of input
 		const input = 10_000_000n;
 		const { protocolCommission } = getAmmOutput(
 			input,
 			1_000_000_000n,
 			1_000_000_000n,
-			30,
+			30_000,
 		);
-		// commission = (1000 * input - input * (1000 - 30)) / 1000
-		// = input * 30 / 1000 = input * 3%
-		expect(protocolCommission).toBe((input * 30n) / 1000n);
+		expect(protocolCommission).toBe((input * 3n) / 100n);
 	});
 
 	it("output decreases as input increases (constant product curve)", () => {
 		const reserveIn = 1_000_000_000_000n;
 		const reserveOut = 1_000_000_000_000n;
-		const lpFee = 3;
+		const lpFee = 3000;
 
 		const { amountOut: out1 } = getAmmOutput(
 			1_000_000_000n,
@@ -123,18 +114,16 @@ describe("getAmmOutput", () => {
 		);
 		expect(protocolCommission).toBe((input * 3000n) / 1_000_000n);
 	});
-});
 
-describe("getLpFeeUnit", () => {
-	it("treats values >= 1000 as Permill (accuracy 1_000_000)", () => {
-		expect(getLpFeeUnit(3000)).toBe(1_000_000n);
-		expect(getLpFeeUnit(1000)).toBe(1_000_000n);
-	});
-
-	it("treats values < 1000 as legacy per-mille (accuracy 1_000)", () => {
-		expect(getLpFeeUnit(3)).toBe(1_000n);
-		expect(getLpFeeUnit(0)).toBe(1_000n);
-		expect(getLpFeeUnit(999)).toBe(1_000n);
+	it("reads a pool fee below 0.1% as a Permill", () => {
+		const input = 10_000_000n;
+		const { protocolCommission } = getAmmOutput(
+			input,
+			1_000_000_000n,
+			1_000_000_000n,
+			500,
+		);
+		expect(protocolCommission).toBe((input * 5n) / 10_000n);
 	});
 });
 
