@@ -6,19 +6,19 @@
       "wsUrl": "wss://dot-rpc.stakeworld.io/assethub",
       "metadata": ".papi/scale/pah.scale",
       "genesis": "0x68d56f15f85d3136970ec16946040bc1752654e906147f7e43e9d539d7c3de2f",
-      "codeHash": "0x9823475e1bf79f5eca675566c35013d1e266c53ac6ff1d3d107dc6dbbca440c8"
+      "codeHash": "0x5b3096591215e8965fcd3a1b20ebe4d982443dcc6262021bd597cdd84d4bd136"
     },
     "kah": {
       "wsUrl": "wss://rpc-asset-hub-kusama.luckyfriday.io",
       "metadata": ".papi/scale/kah.scale",
       "genesis": "0x48239ef607d7928874027a43a67689209727dfb3d3dc5e5b03a39bdc2eda771a",
-      "codeHash": "0x1dc91aadeb5f79c2dee2b8c16869fa743c0f5b67265d7ddfe414805dbe622a25"
+      "codeHash": "0x54e0432a2565e85d2665b4e46bbeefcbc454fba2dbba78c43c23fe1a9be4b54b"
     },
     "wah": {
       "wsUrl": "wss://westend-asset-hub-rpc.polkadot.io",
       "metadata": ".papi/scale/wah.scale",
       "genesis": "0x67f9723393ef76214df0118c34bbbd3dbebc8ed46a10973a8c969d48fe7598c9",
-      "codeHash": "0xa79e86ec9d9e14cc51b6476bf57404049bed3df1f4129bd4e9e3f6aa0b6de8cd"
+      "codeHash": "0xa8d9d6c1d754b94fd5ed6141f46c1adcd9a1eb1d937a9bec4efafbb8ade63ecb"
     },
     "pasah": {
       "wsUrl": "wss://sys.turboflakes.io/asset-hub-paseo",
@@ -30,25 +30,25 @@
       "wsUrl": "wss://rpc.hydradx.cloud",
       "metadata": ".papi/scale/hydration.scale",
       "genesis": "0xafdc188f45c71dacbaa0b62e16a91f726c7b8699a9748cdf715459de6b7f366d",
-      "codeHash": "0xce30e162a538f0682a74b0edbf58ae541f675914232450c85b0203acb3e1be78"
+      "codeHash": "0x60d08b92ea7c3f48fa8290ed8d3f02484773782b1eb53b2fc8f983fd577860bb"
     },
     "ppeople": {
       "wsUrl": "wss://polkadot-people-rpc.polkadot.io",
       "metadata": ".papi/scale/ppeople.scale",
       "genesis": "0x67fa177a097bfa18f77ea95ab56e9bcdfeb0e5b8a40e46298bb93e16b6fc5008",
-      "codeHash": "0x79660000329dc1b6467f8b3c3be62d26b60b32e5d8b7d63a35187933f72cfe03"
+      "codeHash": "0x6f96c88d96d805c540ead12493eb85e69390050f146b784eb694efbf6b9828e3"
     },
     "kpeople": {
       "wsUrl": "wss://kusama-people-rpc.polkadot.io",
       "metadata": ".papi/scale/kpeople.scale",
       "genesis": "0xc1af4cb4eb3918e5db15086c0cc5ec17fb334f728b7c65dd44bfe1e174ff8b3f",
-      "codeHash": "0xa422c42a6367e6e986cf9860c6dfb3ca167285ef27fa03cb2527703a1cffb15a"
+      "codeHash": "0x815d1e81b22dbc5e98d4142738b6357dd22f3f5eb2e256daa8030233c19e8cde"
     },
     "wpeople": {
       "wsUrl": "wss://westend-people-rpc.polkadot.io",
       "metadata": ".papi/scale/wpeople.scale",
       "genesis": "0x1eb6fb0ba5187434de017a70cb84d4f47142df1d571d0ef9e7e1407f2b80b93c",
-      "codeHash": "0x3a4f2392fdc12beb5cc8200eb9f2be685b0e34e09507763a4d486e618302f437"
+      "codeHash": "0x452f511cc403ce4c0e5d391ef2f8d7f24c2093235b5fc6cc589a9d15f7d2bec0"
     },
     "paspeople": {
       "wsUrl": "wss://sys.turboflakes.io/people-paseo",

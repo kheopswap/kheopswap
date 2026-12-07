@@ -18,6 +18,8 @@ const toLiteral = (value: unknown, indent = ""): string => {
 			return String(value);
 	}
 	if (value === null) return "null";
+	if (value instanceof Uint8Array)
+		return `new Uint8Array([${value.join(", ")}])`;
 	if (Array.isArray(value))
 		return `[\n${value.map((item) => `${inner}${toLiteral(item, inner)},\n`).join("")}${indent}]`;
 	if (
