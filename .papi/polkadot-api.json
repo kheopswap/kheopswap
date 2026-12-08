@@ -18,7 +18,7 @@
       "wsUrl": "wss://westend-asset-hub-rpc.polkadot.io",
       "metadata": ".papi/scale/wah.scale",
       "genesis": "0x67f9723393ef76214df0118c34bbbd3dbebc8ed46a10973a8c969d48fe7598c9",
-      "codeHash": "0xa8d9d6c1d754b94fd5ed6141f46c1adcd9a1eb1d937a9bec4efafbb8ade63ecb"
+      "codeHash": "0x13e7a32f2aee5da060c93cfe696a52379a6780e9e393806b437f014474733c81"
     },
     "pasah": {
       "wsUrl": "wss://sys.turboflakes.io/asset-hub-paseo",
