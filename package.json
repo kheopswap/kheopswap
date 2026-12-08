@@ -28,10 +28,10 @@
 	"keywords": [],
 	"author": "Kheops",
 	"license": "AGPL",
-	"packageManager": "pnpm@12.24.0",
+	"packageManager": "pnpm@12.26.0",
 	"devDependencies": {
-		"@biomejs/biome": "^2.6.9",
-		"knip": "^6.48.0",
+		"@biomejs/biome": "^2.6.10",
+		"knip": "^6.51.1",
 		"polkadot-api": "3.3.0",
 		"simple-git-hooks": "^2.14.0"
 	},
