@@ -39,13 +39,17 @@ const toHopPath = <T>([first, second]: readonly T[]): HopPath<T> => {
 	return second ? [first, second] : [first];
 };
 
-const toPoolHops = ({ hops }: XcmDestinationSwapFixture): HopPath<PoolHop> =>
+const toPoolHops = ({
+	hops,
+	lpFee,
+}: XcmDestinationSwapFixture): HopPath<PoolHop> =>
 	toHopPath(
 		hops.map(({ tokenIdIn, tokenIdOut, reserveIn, reserveOut }) => ({
 			tokenIdIn,
 			tokenIdOut,
 			reserveIn,
 			reserveOut,
+			lpFee,
 		})),
 	);
 
@@ -97,7 +101,6 @@ const quoteFixture = (
 		hops: feeSwap
 			? afterFirstPoolSwap(toPoolHops(fixture), feeSwap)
 			: toPoolHops(fixture),
-		lpFee: fixture.lpFee,
 		plancksIn: getPlancksIn(fixture),
 		slippage,
 	});
@@ -164,7 +167,6 @@ describe("quoting a swap on Asset Hub of what Hydration sends", () => {
 			expect(
 				getDestinationSwapFee(
 					toPoolHops(fixture)[0],
-					fixture.lpFee,
 					fixture.destinationFee.nativePlancks,
 				),
 			).toEqual(fixture.destinationFee);
@@ -174,9 +176,7 @@ describe("quoting a swap on Asset Hub of what Hydration sends", () => {
 	it("cannot price a fee the first pool cannot pay", () => {
 		const firstPool = toPoolHops(usdtToDot)[0];
 
-		expect(
-			getDestinationSwapFee(firstPool, usdtToDot.lpFee, firstPool.reserveOut),
-		).toBeNull();
+		expect(getDestinationSwapFee(firstPool, firstPool.reserveOut)).toBeNull();
 	});
 
 	it("buys no fee swap when Asset Hub takes its fee in native", () => {
@@ -207,7 +207,6 @@ describe("quoting a swap on Asset Hub of what Hydration sends", () => {
 		(_, fixture) => {
 			const ignoringFeeSwap = quoteAmmPath({
 				hops: toPoolHops(fixture),
-				lpFee: fixture.lpFee,
 				plancksIn: getPlancksIn(fixture),
 				slippage: 0,
 			});
@@ -326,5 +325,19 @@ describe("quoting a swap on Asset Hub of what Hydration sends", () => {
 		expect(getDeposited(usdtToPinkDust, DOT)).toBe(firstHop?.amountOut);
 		expect(getDeposited(usdtToPinkDust, USDT)).toBe(0n);
 		expect(hasTrappedAssets(usdtToPinkDust)).toBe(true);
+	});
+});
+
+describe("getDestinationSwapFee", () => {
+	it("prices the fee swap with the fee of the first pool", () => {
+		const firstPool = toPoolHops(usdtToDot)[0];
+		const getFeePlancks = (lpFee: number) =>
+			getDestinationSwapFee(
+				{ ...firstPool, lpFee },
+				usdtToDot.destinationFee.nativePlancks,
+			)?.plancks;
+		expect(getFeePlancks(20_000)).toBeGreaterThan(
+			getFeePlancks(3000) ?? Number.POSITIVE_INFINITY,
+		);
 	});
 });

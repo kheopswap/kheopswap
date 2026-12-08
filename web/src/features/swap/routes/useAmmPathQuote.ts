@@ -1,7 +1,5 @@
 import { useMemo } from "react";
 import { usePoolReservesByTokenIds } from "../../../hooks/usePoolReservesByTokenIds";
-import { useRelayChains } from "../../../state/relay";
-import { useAssetConvertionLPFee } from "../useAssetConvertionLPFee";
 import {
 	type AmmPath,
 	type AmmPathQuote,
@@ -35,7 +33,6 @@ export const useAmmPathQuote = ({
 	slippage: number;
 	firstPoolSwap?: PoolSwap | null;
 }): AmmPathQuoteState => {
-	const { assetHub } = useRelayChains();
 	const firstReserves = usePoolReservesByTokenIds({
 		tokenId1: path?.[0].tokenIdIn,
 		tokenId2: path?.[0].tokenIdOut,
@@ -44,10 +41,6 @@ export const useAmmPathQuote = ({
 		tokenId1: path?.[1]?.tokenIdIn,
 		tokenId2: path?.[1]?.tokenIdOut,
 	});
-	const { data: lpFee, isLoading: isLoadingLpFee } = useAssetConvertionLPFee({
-		chain: assetHub,
-	});
-
 	const liquidity = useMemo(
 		() => path && getPathLiquidity(path, firstReserves, secondReserves),
 		[path, firstReserves, secondReserves],
@@ -55,23 +48,22 @@ export const useAmmPathQuote = ({
 
 	const quote = useMemo(
 		() =>
-			liquidity?.status === "available" && lpFee !== undefined && plancksIn
+			liquidity?.status === "available" && plancksIn
 				? quoteAmmPath({
 						hops: firstPoolSwap
 							? afterFirstPoolSwap(liquidity.hops, firstPoolSwap)
 							: liquidity.hops,
-						lpFee,
 						plancksIn,
 						slippage,
 					})
 				: undefined,
-		[liquidity, lpFee, plancksIn, slippage, firstPoolSwap],
+		[liquidity, plancksIn, slippage, firstPoolSwap],
 	);
 
 	return {
 		liquidity,
 		quote,
-		isLoading: liquidity?.status === "loading" || isLoadingLpFee,
+		isLoading: liquidity?.status === "loading",
 		errorMessage: (liquidity && LIQUIDITY_ERRORS[liquidity.status]) ?? null,
 	};
 };

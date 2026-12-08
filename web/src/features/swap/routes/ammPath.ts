@@ -1,9 +1,5 @@
 import type { TokenId } from "../../../registry/tokens/types";
-import {
-	getAmmOutput,
-	getLpFeeUnit,
-	getMinAmountOut,
-} from "../../../utils/ammMath";
+import { getAmmOutput, getMinAmountOut, PERMILL } from "../../../utils/ammMath";
 
 export type HopPath<T> = readonly [T] | readonly [T, T];
 
@@ -13,7 +9,11 @@ export type AmmHop = { tokenIdIn: TokenId; tokenIdOut: TokenId };
 // either side is native, else two through native.
 export type AmmPath = HopPath<AmmHop>;
 
-export type PoolHop = AmmHop & { reserveIn: bigint; reserveOut: bigint };
+export type PoolHop = AmmHop & {
+	reserveIn: bigint;
+	reserveOut: bigint;
+	lpFee: number;
+};
 
 export type PoolSwap = { amountIn: bigint; amountOut: bigint };
 
@@ -73,17 +73,15 @@ export const getAmmPath = (
 
 export const quoteAmmPath = ({
 	hops,
-	lpFee,
 	plancksIn,
 	slippage,
 }: {
 	hops: HopPath<PoolHop>;
-	lpFee: number;
 	plancksIn: bigint;
 	slippage: number;
 }): AmmPathQuote => {
 	const quoteHop = (
-		{ tokenIdIn, tokenIdOut, reserveIn, reserveOut }: PoolHop,
+		{ tokenIdIn, tokenIdOut, reserveIn, reserveOut, lpFee }: PoolHop,
 		amountIn: bigint,
 	): QuotedHop => {
 		const { amountOut, protocolCommission } = getAmmOutput(
@@ -111,23 +109,17 @@ export const quoteAmmPath = ({
 		hops: quoted,
 		amountOut,
 		minOut,
-		priceImpact: getPriceImpact(hops, lpFee, plancksIn),
+		priceImpact: getPriceImpact(hops, plancksIn),
 	};
 };
 
 const PRICE_IMPACT_PRECISION = 1_000_000_000n;
 
-const getPriceImpact = (
-	hops: HopPath<PoolHop>,
-	lpFee: number,
-	plancksIn: bigint,
-): number => {
-	const feeUnit = getLpFeeUnit(lpFee);
-	const afterFee = feeUnit - BigInt(lpFee);
+const getPriceImpact = (hops: HopPath<PoolHop>, plancksIn: bigint): number => {
 	const [spot, execution] = hops.reduce(
-		([spot, execution, amountIn], { reserveIn, reserveOut }) => [
-			spot * reserveIn * feeUnit,
-			execution * (reserveIn * feeUnit + amountIn * afterFee),
+		([spot, execution, amountIn], { reserveIn, reserveOut, lpFee }) => [
+			spot * reserveIn * PERMILL,
+			execution * (reserveIn * PERMILL + amountIn * (PERMILL - BigInt(lpFee))),
 			getAmmOutput(amountIn, reserveIn, reserveOut, lpFee).amountOut,
 		],
 		[1n, 1n, plancksIn],
@@ -140,6 +132,7 @@ const getPriceImpact = (
 
 type HopReserves = {
 	data: readonly [bigint, bigint] | null | undefined;
+	lpFee: number | null | undefined;
 	isLoading: boolean;
 };
 
@@ -149,9 +142,12 @@ export type PathLiquidity =
 	| { status: "no-liquidity" }
 	| { status: "available"; hops: HopPath<PoolHop> };
 
-const toPoolHop = (hop: AmmHop, { data }: HopReserves): PoolHop | null =>
-	data?.[0] && data[1]
-		? { ...hop, reserveIn: data[0], reserveOut: data[1] }
+const toPoolHop = (
+	hop: AmmHop,
+	{ data, lpFee }: HopReserves,
+): PoolHop | null =>
+	data?.[0] && data[1] && typeof lpFee === "number"
+		? { ...hop, reserveIn: data[0], reserveOut: data[1], lpFee }
 		: null;
 
 export const getPathLiquidity = (

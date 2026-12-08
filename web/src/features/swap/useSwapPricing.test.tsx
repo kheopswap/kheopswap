@@ -17,7 +17,7 @@ const HYDRATION_DOT = "hydration-asset::hydration::5";
 const fixture = vi.hoisted(() => ({
 	pools: {} as Record<string, [bigint, bigint] | null>,
 	isLoadingReserves: false,
-	lpFee: 3000 as number | undefined,
+	lpFees: {} as Record<string, number>,
 	balances: {} as Record<string, bigint | undefined>,
 	appFeeCanReceive: { canReceive: false } as {
 		canReceive: boolean;
@@ -71,20 +71,15 @@ vi.mock("../../hooks/usePoolReservesByTokenIds", () => ({
 	}: {
 		tokenId1: TokenId | undefined;
 		tokenId2: TokenId | undefined;
-	}) => ({
-		data:
-			tokenId1 && tokenId2
-				? fixture.pools[`${tokenId1}/${tokenId2}`]
-				: undefined,
-		isLoading: fixture.isLoadingReserves,
-	}),
-}));
-
-vi.mock("./useAssetConvertionLPFee", () => ({
-	useAssetConvertionLPFee: () => ({
-		data: fixture.lpFee,
-		isLoading: fixture.lpFee === undefined,
-	}),
+	}) => {
+		const pool = `${tokenId1}/${tokenId2}`;
+		const reserves = tokenId1 && tokenId2 ? fixture.pools[pool] : undefined;
+		return {
+			data: reserves,
+			lpFee: reserves && (fixture.lpFees[pool] ?? 3000),
+			isLoading: fixture.isLoadingReserves,
+		};
+	},
 }));
 
 vi.mock("../../hooks/useToken", () => ({
@@ -158,7 +153,7 @@ beforeEach(() => {
 		[`${DOT}/${USDT}`]: [RESERVE_DOT_USDT, RESERVE_USDT],
 	};
 	fixture.isLoadingReserves = false;
-	fixture.lpFee = 3000;
+	fixture.lpFees = {};
 	fixture.balances = { [DOT]: 1_000_000_000_000n, [USDC]: 0n };
 	fixture.appFeeCanReceive = { canReceive: false };
 	fixture.recipientCanReceive = { canReceive: true };
@@ -288,6 +283,24 @@ describe("useSwapPricing", () => {
 		expect(result.swapPlancksOut).toBe(toUsdt.amountOut);
 		expect(result.amountOut).toBe(plancksToTokens(toUsdt.amountOut, 6));
 		expect(result.minPlancksOut).toBe(getMinAmountOut(toUsdt.amountOut, 0.005));
+		expect(
+			result.pathQuote.quote?.hops.map((hop) => hop.protocolCommission),
+		).toEqual([toDot.protocolCommission, toUsdt.protocolCommission]);
+	});
+
+	it("charges each pool of a two-hop swap its own fee", () => {
+		fixture.lpFees[`${DOT}/${USDT}`] = 10_000;
+		const result = renderPricing("10", getAmmRoute(USDC, USDT));
+
+		const toDot = getAmmOutput(TEN_USDC, RESERVE_USDC, RESERVE_DOT, 3000);
+		const toUsdt = getAmmOutput(
+			toDot.amountOut,
+			RESERVE_DOT_USDT,
+			RESERVE_USDT,
+			10_000,
+		);
+
+		expect(result.swapPlancksOut).toBe(toUsdt.amountOut);
 		expect(
 			result.pathQuote.quote?.hops.map((hop) => hop.protocolCommission),
 		).toEqual([toDot.protocolCommission, toUsdt.protocolCommission]);

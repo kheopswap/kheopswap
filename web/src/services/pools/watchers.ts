@@ -4,13 +4,14 @@ import {
 	POOLS_CACHE_DURATION,
 	STORAGE_QUERY_TIMEOUT,
 } from "../../common/constants";
-import { getApi } from "../../papi/getApi";
+import { type Api, getApi } from "../../papi/getApi";
 import { getChainById } from "../../registry/chains/chains";
 import type {
 	ChainAssetHub,
 	ChainIdAssetHub,
 } from "../../registry/chains/types";
 import type { TokenIdsPair } from "../../registry/tokens/types";
+import type { XcmV5Multilocation } from "../../registry/types/xcm";
 import { getTokenIdFromXcmV5Multilocation } from "../../registry/utils/xcmMultiLocation";
 import { logger } from "../../utils/logger";
 import { sleep } from "../../utils/sleep";
@@ -28,7 +29,25 @@ export const {
 
 const WATCHERS = new Map<ChainIdAssetHub, () => void>();
 
-const fetchAssetConvertionPools = async (
+type WithPoolFees<T> = Extract<T, { PoolFees: unknown }>;
+
+const getPoolFeeEntries = async (
+	api: Api<ChainIdAssetHub>,
+	signal: AbortSignal,
+) => {
+	const { compat } = await api.getStaticApis({ at: "best", signal });
+	const compatHelpers = compat.query.AssetConversion as WithPoolFees<
+		typeof compat.query.AssetConversion
+	>;
+	if (!compatHelpers.PoolFees.isCompatible()) return [];
+
+	const query = api.query.AssetConversion as WithPoolFees<
+		typeof api.query.AssetConversion
+	>;
+	return query.PoolFees.getEntries({ at: "best", signal });
+};
+
+export const fetchAssetConvertionPools = async (
 	chain: ChainAssetHub,
 	signal: AbortSignal,
 ) => {
@@ -39,11 +58,25 @@ const fetchAssetConvertionPools = async (
 	if (signal.aborted) return;
 
 	const stopWatch = logger.timer(`fetch pools & metadata - ${chain.id}`);
-	const [rawPools, rawPoolAssets] = await Promise.all([
-		api.query.AssetConversion.Pools.getEntries({ at: "best", signal }),
-		api.query.PoolAssets.Asset.getEntries({ at: "best", signal }),
-	]);
+	const [rawPools, rawPoolAssets, rawPoolFees, defaultLpFee] =
+		await Promise.all([
+			api.query.AssetConversion.Pools.getEntries({ at: "best", signal }),
+			api.query.PoolAssets.Asset.getEntries({ at: "best", signal }),
+			getPoolFeeEntries(api, signal),
+			api.constants.AssetConversion.LPFee(),
+		]);
 	stopWatch();
+
+	const getTokenIds = (poolKey: XcmV5Multilocation[]) =>
+		poolKey.map((location) =>
+			getTokenIdFromXcmV5Multilocation(chain.id, location),
+		) as TokenIdsPair;
+	const lpFeeByPool = new Map(
+		rawPoolFees.map(({ keyArgs: [poolKey], value }) => [
+			getTokenIds(poolKey).join(),
+			value,
+		]),
+	);
 
 	const pools = rawPools
 		.map<AssetConvertionPoolDef | null>((d) => {
@@ -52,14 +85,14 @@ const fetchAssetConvertionPools = async (
 
 			if (!poolAsset) return null;
 
+			const tokenIds = getTokenIds(d.keyArgs[0]);
 			const pool: AssetConvertionPoolDef = {
 				type: "asset-convertion",
 				chainId: chain.id,
 				poolAssetId,
-				tokenIds: d.keyArgs[0].map((k) =>
-					getTokenIdFromXcmV5Multilocation(chain.id, k),
-				) as TokenIdsPair,
+				tokenIds,
 				owner: poolAsset.value.owner,
+				lpFee: lpFeeByPool.get(tokenIds.join()) ?? defaultLpFee,
 			};
 
 			return pool;

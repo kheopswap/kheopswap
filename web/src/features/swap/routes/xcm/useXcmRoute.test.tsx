@@ -100,16 +100,10 @@ vi.mock("../../../../hooks/usePoolReservesByTokenIds", () => ({
 						hop.reserveOut,
 					]
 				: undefined,
+			lpFee: hop ? chain.fixture.lpFee : undefined,
 			isLoading: false,
 		};
 	},
-}));
-
-vi.mock("../../useAssetConvertionLPFee", () => ({
-	useAssetConvertionLPFee: () => ({
-		data: chain.fixture.lpFee,
-		isLoading: false,
-	}),
 }));
 
 vi.mock("../../../../hooks/useToken", () => ({
@@ -276,8 +270,11 @@ describe("useXcmRoute on a swap on Asset Hub of what Hydration sends", () => {
 		rerender();
 
 		const movedFee = getDestinationSwapFee(
-			{ ...firstPool, reserveIn: firstPool.reserveIn * 2n },
-			usdtToPink.lpFee,
+			{
+				...firstPool,
+				reserveIn: firstPool.reserveIn * 2n,
+				lpFee: usdtToPink.lpFee,
+			},
 			usdtToPink.destinationFee.nativePlancks,
 		);
 		expect(movedFee?.plancks).toBeGreaterThan(

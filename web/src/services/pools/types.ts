@@ -8,6 +8,7 @@ export type AssetConvertionPoolDef = {
 	poolAssetId: number;
 	tokenIds: TokenIdsPair;
 	owner: SS58String;
+	lpFee: number;
 };
 
 export type AssetConvertionPoolDefStorage = {
@@ -16,6 +17,7 @@ export type AssetConvertionPoolDefStorage = {
 	poolAssetId: number;
 	tokenIds: TokenIdsPair;
 	owner: SS58String;
+	lpFee: number;
 };
 
 export type Pool = AssetConvertionPoolDef; // add other pool types later

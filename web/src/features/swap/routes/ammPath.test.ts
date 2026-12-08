@@ -62,9 +62,13 @@ describe("quoteAmmPath", () => {
 				hops: mapHopPath(path, (hop, index) => {
 					const reserves = fixture.reserves[index];
 					if (!reserves) throw new Error("fixture lacks reserves for a hop");
-					return { ...hop, reserveIn: reserves[0], reserveOut: reserves[1] };
+					return {
+						...hop,
+						reserveIn: reserves[0],
+						reserveOut: reserves[1],
+						lpFee: fixture.lpFee,
+					};
 				}),
-				lpFee: fixture.lpFee,
 				plancksIn: fixture.swapAmount,
 				slippage: Number(fixture.slippageBps) / 10_000,
 			});
@@ -88,8 +92,8 @@ describe("quoteAmmPath price impact", () => {
 				...hop,
 				reserveIn: RESERVE,
 				reserveOut: RESERVE,
+				lpFee,
 			})),
-			lpFee,
 			plancksIn,
 			slippage: 0,
 		});
@@ -121,9 +125,9 @@ describe("quoteAmmPath price impact", () => {
 					tokenIdOut: USDT,
 					reserveIn: tenThousandDot,
 					reserveOut: fiveHundredZeroDecimalTokens,
+					lpFee: 3000,
 				},
 			],
-			lpFee: 3000,
 			plancksIn: thirtyDot,
 			slippage: 0,
 		});
@@ -145,16 +149,68 @@ describe("quoteAmmPath price impact", () => {
 		).toBeGreaterThan(-0.0001);
 	});
 
-	it("reads a legacy per-mille pool fee", () => {
-		expect(
-			quote(getAmmPath(DOT, USDT, DOT), RESERVE / 1_000_000n, 3).priceImpact,
-		).toBeCloseTo(0, 5);
+	it("leaves out the fee of each pool when two pools charge different fees", () => {
+		const { priceImpact } = quoteAmmPath({
+			hops: [
+				{
+					tokenIdIn: USDC,
+					tokenIdOut: DOT,
+					reserveIn: RESERVE,
+					reserveOut: RESERVE,
+					lpFee: 3000,
+				},
+				{
+					tokenIdIn: DOT,
+					tokenIdOut: USDT,
+					reserveIn: RESERVE,
+					reserveOut: RESERVE,
+					lpFee: 20_000,
+				},
+			],
+			plancksIn: RESERVE / 1_000_000n,
+			slippage: 0,
+		});
+
+		expect(priceImpact).toBeCloseTo(0, 5);
+	});
+});
+
+describe("quoteAmmPath pool fees", () => {
+	it("charges each hop the fee of its own pool", () => {
+		const reserve = 1_000_000_000_000n;
+		const plancksIn = 1_000_000_000n;
+		const { hops } = quoteAmmPath({
+			hops: [
+				{
+					tokenIdIn: USDC,
+					tokenIdOut: DOT,
+					reserveIn: reserve,
+					reserveOut: reserve,
+					lpFee: 3000,
+				},
+				{
+					tokenIdIn: DOT,
+					tokenIdOut: USDT,
+					reserveIn: reserve,
+					reserveOut: reserve,
+					lpFee: 10_000,
+				},
+			],
+			plancksIn,
+			slippage: 0,
+		});
+
+		expect(hops.map(({ protocolCommission }) => protocolCommission)).toEqual([
+			(plancksIn * 3n) / 1000n,
+			(hops[0].amountOut * 1n) / 100n,
+		]);
 	});
 });
 
 describe("getPathLiquidity", () => {
-	const loaded = (data: readonly [bigint, bigint] | null) => ({
+	const loaded = (data: readonly [bigint, bigint] | null, lpFee = 3000) => ({
 		data,
+		lpFee: data && lpFee,
 		isLoading: false,
 	});
 	const NO_SECOND_HOP = loaded(null);
@@ -169,7 +225,13 @@ describe("getPathLiquidity", () => {
 		).toEqual({
 			status: "available",
 			hops: [
-				{ tokenIdIn: DOT, tokenIdOut: USDT, reserveIn: 5n, reserveOut: 7n },
+				{
+					tokenIdIn: DOT,
+					tokenIdOut: USDT,
+					reserveIn: 5n,
+					reserveOut: 7n,
+					lpFee: 3000,
+				},
 			],
 		});
 	});
@@ -179,13 +241,13 @@ describe("getPathLiquidity", () => {
 			getPathLiquidity(
 				getAmmPath(USDC, USDT, DOT),
 				loaded([1n, 2n]),
-				loaded([3n, 4n]),
+				loaded([3n, 4n], 10_000),
 			),
 		).toMatchObject({
 			status: "available",
 			hops: [
-				{ tokenIdIn: USDC, reserveIn: 1n, reserveOut: 2n },
-				{ tokenIdOut: USDT, reserveIn: 3n, reserveOut: 4n },
+				{ tokenIdIn: USDC, reserveIn: 1n, reserveOut: 2n, lpFee: 3000 },
+				{ tokenIdOut: USDT, reserveIn: 3n, reserveOut: 4n, lpFee: 10_000 },
 			],
 		});
 	});
@@ -207,6 +269,7 @@ describe("getPathLiquidity", () => {
 		expect(
 			getPathLiquidity(getAmmPath(USDC, USDT, DOT), loaded([1n, 2n]), {
 				data: undefined,
+				lpFee: undefined,
 				isLoading: true,
 			}),
 		).toEqual({ status: "loading" });

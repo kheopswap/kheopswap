@@ -17,6 +17,7 @@ const POOLS: Pool[] = [
 		poolAssetId: 0,
 		tokenIds: [NATIVE, ASSET],
 		owner: POOL_OWNER,
+		lpFee: 3000,
 	},
 	{
 		type: "asset-convertion",
@@ -24,6 +25,7 @@ const POOLS: Pool[] = [
 		poolAssetId: 1,
 		tokenIds: [NATIVE, ASSET_LOADING],
 		owner: POOL_OWNER,
+		lpFee: 10_000,
 	},
 ];
 
@@ -89,5 +91,13 @@ describe("getPoolReserves$", () => {
 		);
 		expect(reserves).toBeNull();
 		expect(isLoading).toBe(true);
+	});
+
+	it("returns the fee of the pool it found", async () => {
+		const [first, second] = await Promise.all([
+			firstValueFrom(getPoolReserves$(NATIVE, ASSET)),
+			firstValueFrom(getPoolReserves$(NATIVE, ASSET_LOADING)),
+		]);
+		expect([first.lpFee, second.lpFee]).toEqual([3000, 10_000]);
 	});
 });
