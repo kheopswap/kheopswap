@@ -6490,6 +6490,17 @@
 		"isSufficient": false
 	},
 	{
+		"id": "asset::pasah::50001075",
+		"type": "asset",
+		"chainId": "pasah",
+		"assetId": 50001075,
+		"symbol": "TW547F",
+		"decimals": 8,
+		"name": "TW 547F Test",
+		"verified": false,
+		"isSufficient": false
+	},
+	{
 		"id": "asset::pasah::6",
 		"type": "asset",
 		"chainId": "pasah",
