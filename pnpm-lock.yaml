@@ -185,6 +185,9 @@ overrides:
   deepmerge-ts@<8.0.0: ^8.0.0
   zod@<4.6.6: ^4.6.6
 
+patchedDependencies:
+  '@polkadot-api/ws-middleware@0.4.2': 268372d04d57bfb9166c027d7f1e8e08b2f339eaff5f4020ac0770dfc8822a8d
+
 importers:
 
   .:
@@ -5156,7 +5159,7 @@ snapshots:
       '@polkadot-api/substrate-client': 0.7.0
       '@polkadot-api/utils': 0.4.0
       '@polkadot-api/wasm-executor': 0.2.3
-      '@polkadot-api/ws-middleware': 0.4.2(rxjs@7.8.2)
+      '@polkadot-api/ws-middleware': 0.4.2(patch_hash=268372d04d57bfb9166c027d7f1e8e08b2f339eaff5f4020ac0770dfc8822a8d)(rxjs@7.8.2)
       '@polkadot-api/ws-provider': 0.9.2(rxjs@7.8.2)
       '@types/node': 26.6.6
       commander: 15.1.0
@@ -5297,7 +5300,7 @@ snapshots:
 
   '@polkadot-api/wasm-executor@0.2.3': {}
 
-  '@polkadot-api/ws-middleware@0.4.2(rxjs@7.8.2)':
+  '@polkadot-api/ws-middleware@0.4.2(patch_hash=268372d04d57bfb9166c027d7f1e8e08b2f339eaff5f4020ac0770dfc8822a8d)(rxjs@7.8.2)':
     dependencies:
       '@polkadot-api/json-rpc-provider': 0.2.0
       '@polkadot-api/json-rpc-provider-proxy': 0.4.1
@@ -8061,7 +8064,7 @@ snapshots:
       '@polkadot-api/substrate-client': 0.7.0
       '@polkadot-api/tx-creator': 0.2.0(rxjs@7.8.2)
       '@polkadot-api/utils': 0.4.0
-      '@polkadot-api/ws-middleware': 0.4.2(rxjs@7.8.2)
+      '@polkadot-api/ws-middleware': 0.4.2(patch_hash=268372d04d57bfb9166c027d7f1e8e08b2f339eaff5f4020ac0770dfc8822a8d)(rxjs@7.8.2)
       '@polkadot-api/ws-provider': 0.9.2(rxjs@7.8.2)
       '@rx-state/core': 0.1.4(rxjs@7.8.2)
       rxjs: 7.8.2
