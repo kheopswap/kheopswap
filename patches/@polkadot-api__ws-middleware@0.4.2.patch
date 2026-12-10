@@ -1,0 +1,19 @@
+diff --git a/dist/numeric-ids.js b/dist/numeric-ids.js
+index c1881ec06e18eead467195fd3b8e4a9db966119f..c500ef7cba66c279aeeeb4f0be4d9212a22e63a8 100644
+--- a/dist/numeric-ids.js
++++ b/dist/numeric-ids.js
+@@ -20,11 +20,9 @@ const withNumericIds = (base) => (onMsg, onHalt) => {
+   );
+   return {
+     send: (msg) => {
+-      if (msg.id !== void 0) {
+-        numberToOriginal.set(nextId, msg.id);
+-        msg.id = nextId++;
+-      }
+-      originalSend(msg);
++      if (msg.id === void 0) return originalSend(msg);
++      numberToOriginal.set(nextId, msg.id);
++      originalSend({ ...msg, id: nextId++ });
+     },
+     disconnect() {
+       clear();
