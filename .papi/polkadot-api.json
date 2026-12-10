@@ -9,7 +9,7 @@
       "codeHash": "0x5b3096591215e8965fcd3a1b20ebe4d982443dcc6262021bd597cdd84d4bd136"
     },
     "kah": {
-      "wsUrl": "wss://rpc-asset-hub-kusama.luckyfriday.io",
+      "wsUrl": "wss://kusama-asset-hub-rpc.polkadot.io",
       "metadata": ".papi/scale/kah.scale",
       "genesis": "0x48239ef607d7928874027a43a67689209727dfb3d3dc5e5b03a39bdc2eda771a",
       "codeHash": "0x54e0432a2565e85d2665b4e46bbeefcbc454fba2dbba78c43c23fe1a9be4b54b"
@@ -27,7 +27,7 @@
       "codeHash": "0x2283196eb891e66d1caaa87b82e0becf61aecadca3d125ddff320c42533f8e7c"
     },
     "hydration": {
-      "wsUrl": "wss://rpc.hydradx.cloud",
+      "wsUrl": "wss://hydration-rpc.n.dwellir.com",
       "metadata": ".papi/scale/hydration.scale",
       "genesis": "0xafdc188f45c71dacbaa0b62e16a91f726c7b8699a9748cdf715459de6b7f366d",
       "codeHash": "0x60d08b92ea7c3f48fa8290ed8d3f02484773782b1eb53b2fc8f983fd577860bb"
