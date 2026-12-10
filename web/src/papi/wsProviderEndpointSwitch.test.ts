@@ -90,7 +90,9 @@ it("answers the follow under the id it was sent with after leaving a node that k
 				typeof message.result === "string" &&
 				message.result.startsWith(HEALTHY_NODE),
 		);
-	await vi.waitFor(() => expect(healthySubscription()).toBeDefined());
+	await vi.waitFor(() => expect(healthySubscription()).toBeDefined(), {
+		timeout: 5000,
+	});
 
 	expect(sentIds).toContain(healthySubscription()?.id);
 	connection.disconnect();

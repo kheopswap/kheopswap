@@ -34,8 +34,8 @@ overrides:
   # rejects messages it accepted under zod 3: revisit before enabling AppKit's email or social login.
   "zod@<4.6.6": "^4.6.6"
 
-# The numeric-ids middleware rewrote the id on the caller's request object. After an endpoint switch the
-# reconnect proxy resent that object with the old connection's number, so the reply never reached its caller
+# The numeric-ids middleware rewrote the id on the caller's request object. After a reconnect the
+# proxy resent that object with the old connection's number, so the reply never reached its caller
 # and the chain stalled (e.g. a node that stops every chainHead follow). 0.4.3 still has it.
 patchedDependencies:
   "@polkadot-api/ws-middleware@0.4.2": patches/@polkadot-api__ws-middleware@0.4.2.patch
