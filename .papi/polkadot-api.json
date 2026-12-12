@@ -36,7 +36,7 @@
       "wsUrl": "wss://polkadot-people-rpc.polkadot.io",
       "metadata": ".papi/scale/ppeople.scale",
       "genesis": "0x67fa177a097bfa18f77ea95ab56e9bcdfeb0e5b8a40e46298bb93e16b6fc5008",
-      "codeHash": "0x6f96c88d96d805c540ead12493eb85e69390050f146b784eb694efbf6b9828e3"
+      "codeHash": "0x6cdccc98a5b2d94a626dbd07b2279c42d859c7642fe2ee65dcdde3051e5c496d"
     },
     "kpeople": {
       "wsUrl": "wss://kusama-people-rpc.polkadot.io",
