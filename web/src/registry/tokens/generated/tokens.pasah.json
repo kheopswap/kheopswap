@@ -6501,6 +6501,17 @@
 		"isSufficient": false
 	},
 	{
+		"id": "asset::pasah::50001076",
+		"type": "asset",
+		"chainId": "pasah",
+		"assetId": 50001076,
+		"symbol": "PUSD",
+		"decimals": 6,
+		"name": "Probe USD",
+		"verified": false,
+		"isSufficient": false
+	},
+	{
 		"id": "asset::pasah::6",
 		"type": "asset",
 		"chainId": "pasah",
