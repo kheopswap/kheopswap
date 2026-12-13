@@ -41,8 +41,7 @@ export const Drawer: FC<DrawerProps> = ({
 		(open: boolean, details: Dialog.Root.ChangeEventDetails) => {
 			if (
 				details.reason === "escape-key" &&
-				details.event.target instanceof Element &&
-				details.event.target.closest("dialog:modal")
+				document.querySelector("dialog:modal")
 			) {
 				details.cancel();
 				return;
