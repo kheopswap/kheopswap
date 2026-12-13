@@ -6,13 +6,13 @@
       "wsUrl": "wss://dot-rpc.stakeworld.io/assethub",
       "metadata": ".papi/scale/pah.scale",
       "genesis": "0x68d56f15f85d3136970ec16946040bc1752654e906147f7e43e9d539d7c3de2f",
-      "codeHash": "0x5b3096591215e8965fcd3a1b20ebe4d982443dcc6262021bd597cdd84d4bd136"
+      "codeHash": "0x5b9c371580ba56cbd513442d2b47008edfd90902b7912596c7ff765e5ad50ce4"
     },
     "kah": {
       "wsUrl": "wss://kusama-asset-hub-rpc.polkadot.io",
       "metadata": ".papi/scale/kah.scale",
       "genesis": "0x48239ef607d7928874027a43a67689209727dfb3d3dc5e5b03a39bdc2eda771a",
-      "codeHash": "0x54e0432a2565e85d2665b4e46bbeefcbc454fba2dbba78c43c23fe1a9be4b54b"
+      "codeHash": "0x1993497048b9241c4b973e580b471c0f92b616f428ad566906a04643916fd5df"
     },
     "wah": {
       "wsUrl": "wss://westend-asset-hub-rpc.polkadot.io",
@@ -30,7 +30,7 @@
       "wsUrl": "wss://hydration-rpc.n.dwellir.com",
       "metadata": ".papi/scale/hydration.scale",
       "genesis": "0xafdc188f45c71dacbaa0b62e16a91f726c7b8699a9748cdf715459de6b7f366d",
-      "codeHash": "0x60d08b92ea7c3f48fa8290ed8d3f02484773782b1eb53b2fc8f983fd577860bb"
+      "codeHash": "0xac05026a7d579a86f7b4c41be6fa7bf882c818f8d1f2c511f23cace3d5c63046"
     },
     "ppeople": {
       "wsUrl": "wss://polkadot-people-rpc.polkadot.io",
