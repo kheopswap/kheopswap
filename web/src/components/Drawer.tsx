@@ -38,7 +38,14 @@ export const Drawer: FC<DrawerProps> = ({
 	onDismiss,
 }) => {
 	const handleOpenChange = useCallback(
-		(open: boolean) => {
+		(open: boolean, details: Dialog.Root.ChangeEventDetails) => {
+			if (
+				details.reason === "escape-key" &&
+				document.querySelector("dialog:modal")
+			) {
+				details.cancel();
+				return;
+			}
 			if (!open) onDismiss?.();
 		},
 		[onDismiss],

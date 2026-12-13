@@ -1,12 +1,18 @@
-import { act, renderHook, waitFor } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { getChainById } from "../../registry/chains/chains";
+import { notifyError } from "../../utils/notifyError";
 import { useTransactionEthereum } from "./useTransactionEthereum";
 
 const wallet = vi.hoisted(() => ({
+	listeners: new Set<() => void>(),
 	chainId: undefined as number | undefined,
 	reportedChainId: 1,
 	isPlaceholder: false,
 	report: 0,
+	session: undefined as
+		| { namespaces: Record<string, { accounts: string[]; methods: string[] }> }
+		| undefined,
 	getChainId: vi.fn(async () => wallet.reportedChainId),
 	switchChain: vi.fn(async () => {}),
 	request: vi.fn(async () => null),
@@ -23,7 +29,7 @@ vi.mock("../../hooks/useWalletAccount", () => {
 					platform: "ethereum",
 					address: "0x1111111111111111111111111111111111111111",
 					chainId: wallet.chainId,
-					walletId: "injected",
+					walletId: "wallet",
 					isPlaceholder: wallet.isPlaceholder,
 					client: {
 						getChainId: wallet.getChainId,
@@ -36,11 +42,28 @@ vi.mock("../../hooks/useWalletAccount", () => {
 	};
 });
 
+const provider = {
+	get session() {
+		return wallet.session;
+	},
+	on: (event: string, listener: () => void) => {
+		if (event === "session_update") wallet.listeners.add(listener);
+	},
+	off: (event: string, listener: () => void) => {
+		if (event === "session_update") wallet.listeners.delete(listener);
+	},
+};
+
 vi.mock("../../common/kheopskit", () => ({
-	useWallets: () => ({ wallets: [] }),
-	isWalletConnectWallet: () => false,
-	getEvmAppKitNetwork: () => undefined,
+	useWallets: () => ({
+		wallets: wallet.session
+			? [{ id: "wallet", type: "walletconnect", provider }]
+			: [],
+	}),
+	isWalletConnectWallet: (w: { type: string }) => w.type === "walletconnect",
 }));
+
+vi.mock("../../utils/notifyError", () => ({ notifyError: vi.fn() }));
 
 vi.mock("../../hooks/useNativeToken", () => ({
 	useNativeToken: () => ({ symbol: "DOT" }),
@@ -49,7 +72,7 @@ vi.mock("../../hooks/useNativeToken", () => ({
 const renderEthereum = (chainId: "pah" | "kah" | "wah" = "pah") =>
 	renderHook(() => useTransactionEthereum({ signer: "ethereum:0x1", chainId }));
 
-const targetChainId = () => renderEthereum().result.current.targetEvmChainId;
+const targetChainId = () => getChainById("pah").evmChainId;
 
 describe("useTransactionEthereum network mismatch", () => {
 	beforeEach(() => {
@@ -70,7 +93,7 @@ describe("useTransactionEthereum network mismatch", () => {
 	});
 
 	it("reads the chain from the wallet when it has not reported one", async () => {
-		wallet.reportedChainId = targetChainId() as number;
+		wallet.reportedChainId = targetChainId();
 		const { result } = renderEthereum();
 		await waitFor(() =>
 			expect(result.current.isEthereumNetworkMismatch).toBe(false),
@@ -79,7 +102,7 @@ describe("useTransactionEthereum network mismatch", () => {
 	});
 
 	it("forgets the read chain when the wallet reports no chain again", async () => {
-		wallet.reportedChainId = targetChainId() as number;
+		wallet.reportedChainId = targetChainId();
 		const { result, rerender } = renderEthereum();
 		await waitFor(() =>
 			expect(result.current.isEthereumNetworkMismatch).toBe(false),
@@ -99,7 +122,7 @@ describe("useTransactionEthereum network mismatch", () => {
 		await waitFor(() => expect(wallet.getChainId).toHaveBeenCalled());
 		expect(result.current.isEthereumNetworkMismatch).toBe(true);
 
-		wallet.reportedChainId = targetChainId() as number;
+		wallet.reportedChainId = targetChainId();
 		await act(() => result.current.onSwitchEthereumNetwork());
 
 		expect(wallet.switchChain).toHaveBeenCalledWith({
@@ -165,5 +188,99 @@ describe("useTransactionEthereum adding the network to the wallet", () => {
 				expect.not.objectContaining({ blockExplorerUrls: expect.anything() }),
 			],
 		});
+	});
+});
+
+describe("WalletConnect Ethereum networks", () => {
+	const address = "0x1111111111111111111111111111111111111111";
+	const session = (accounts: string[], methods = ["eth_sendTransaction"]) => ({
+		namespaces: { eip155: { accounts, methods } },
+	});
+
+	beforeEach(() => {
+		wallet.chainId = 1;
+		wallet.isPlaceholder = false;
+		wallet.switchChain.mockReset();
+		wallet.request.mockClear();
+		vi.mocked(notifyError).mockClear();
+		wallet.session = session([`eip155:${targetChainId()}:${address}`]);
+	});
+
+	afterEach(() => {
+		cleanup();
+		wallet.session = undefined;
+	});
+
+	it("switches approved networks through the account client", async () => {
+		const { result } = renderEthereum();
+		await act(() => result.current.onSwitchEthereumNetwork());
+		expect(wallet.switchChain).toHaveBeenCalledWith({
+			id: result.current.targetEvmChainId,
+		});
+		expect(wallet.request).not.toHaveBeenCalled();
+		expect(notifyError).not.toHaveBeenCalled();
+	});
+
+	it("asks to reconnect when only another account can use the target network", async () => {
+		wallet.chainId = targetChainId();
+		wallet.session = session([
+			`eip155:1:${address}`,
+			`eip155:${wallet.chainId}:0x2222222222222222222222222222222222222222`,
+		]);
+		const { result } = renderEthereum();
+		expect(result.current.isEthereumNetworkMismatch).toBe(true);
+		await act(() => result.current.onSwitchEthereumNetwork());
+		expect(wallet.switchChain).not.toHaveBeenCalled();
+		expect(wallet.request).not.toHaveBeenCalled();
+		expect(notifyError).toHaveBeenCalledWith(
+			expect.objectContaining({
+				message: expect.stringMatching(/reconnect.*Polkadot Asset Hub/i),
+			}),
+		);
+	});
+
+	it("requires transaction approval even when the wallet reports the right chain", () => {
+		wallet.chainId = targetChainId();
+		wallet.session = session(
+			[`eip155:${wallet.chainId}:${address}`],
+			["personal_sign"],
+		);
+		expect(renderEthereum().result.current.isEthereumNetworkMismatch).toBe(
+			true,
+		);
+	});
+
+	it("tracks permission changes without an account or network change", () => {
+		wallet.chainId = targetChainId();
+		const accounts = [`eip155:${wallet.chainId}:${address}`];
+		const { result, unmount } = renderEthereum();
+		const update = (methods: string[]) =>
+			act(() => {
+				wallet.session = session(accounts, methods);
+				for (const listener of wallet.listeners) listener();
+			});
+		expect(result.current.isEthereumNetworkMismatch).toBe(false);
+		update(["personal_sign"]);
+		expect(result.current.isEthereumNetworkMismatch).toBe(true);
+		update(["eth_sendTransaction"]);
+		expect(result.current.isEthereumNetworkMismatch).toBe(false);
+		unmount();
+		expect(wallet.listeners.size).toBe(0);
+	});
+
+	it("never asks WalletConnect to add a network after a failed switch", async () => {
+		wallet.switchChain.mockRejectedValueOnce(new Error("Switch failed"));
+		const { result } = renderEthereum();
+		await act(() => result.current.onSwitchEthereumNetwork());
+		expect(wallet.request).not.toHaveBeenCalled();
+		expect(notifyError).toHaveBeenCalledOnce();
+	});
+
+	it("leaves a rejected switch alone", async () => {
+		wallet.switchChain.mockRejectedValueOnce({ code: 4001 });
+		const { result } = renderEthereum();
+		await act(() => result.current.onSwitchEthereumNetwork());
+		expect(wallet.request).not.toHaveBeenCalled();
+		expect(notifyError).not.toHaveBeenCalled();
 	});
 });
