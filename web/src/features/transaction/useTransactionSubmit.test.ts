@@ -118,10 +118,7 @@ const getRecord = async () => {
 	return record;
 };
 
-const flush = async () => {
-	for (let i = 0; i < 5; i++)
-		await new Promise<void>((resolve) => setImmediate(resolve));
-};
+const flush = () => vi.advanceTimersByTimeAsync(0);
 
 const submitAndBroadcast = async () => {
 	const submitted = renderSubmit();

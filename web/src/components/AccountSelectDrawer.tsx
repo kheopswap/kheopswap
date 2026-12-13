@@ -1,3 +1,4 @@
+import { WalletConnectDialog } from "@kheopskit/react/walletconnect";
 import { type FC, memo, useCallback, useMemo, useState } from "react";
 import {
 	isWalletConnectWallet,
@@ -243,6 +244,7 @@ const AccountSelectDrawerContent: FC<{
 			</div>
 			{!!walletConnectWallets.length && (
 				<div>
+					<WalletConnectDialog className="font-sans! [--kk-wc-background:var(--color-drawer)] [--kk-wc-text:var(--color-text)]" />
 					<h4 className={cn(Styles.label, "mb-2")}>External wallets</h4>
 					<ul className="flex flex-col gap-1.5">
 						{walletConnectWallets.map((wallet) => (

@@ -1,10 +1,5 @@
-import type { AppKit } from "@reown/appkit";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import {
-	getEvmAppKitNetwork,
-	isWalletConnectWallet,
-	useWallets,
-} from "../../common/kheopskit";
+import { isWalletConnectWallet, useWallets } from "../../common/kheopskit";
 import { useNativeToken } from "../../hooks/useNativeToken";
 import { useWalletAccount } from "../../hooks/useWalletAccount";
 import { getChainById } from "../../registry/chains/chains";
@@ -94,21 +89,23 @@ export const useTransactionEthereum = ({
 		return walletChain?.account === account ? walletChain.chainId : undefined;
 	}, [account, walletChain]);
 
-	// AppKit instance backing this account when it's connected over
-	// WalletConnect — the escape hatch kheopskit exposes on the WC connector.
-	const walletConnectAppKit = useMemo(() => {
-		if (!account) return null;
-		const wallet = wallets.find((w) => w.id === account.walletId);
-		return wallet && isWalletConnectWallet(wallet) && !wallet.isPlaceholder
-			? (wallet.appKit as unknown as AppKit)
-			: null;
-	}, [wallets, account]);
+	const wallet = wallets.find((w) => w.id === account?.walletId);
+	const walletConnect = wallet && isWalletConnectWallet(wallet) ? wallet : null;
+	const targetAccount = `eip155:${targetEvmChainId}:${account?.address.toLowerCase()}`;
+	const needsApproval =
+		!!walletConnect &&
+		!walletConnect.isPlaceholder &&
+		!Object.values(walletConnect.provider.session?.namespaces ?? {}).some(
+			({ accounts, methods }) =>
+				methods?.includes("eth_sendTransaction") &&
+				accounts?.some((id) => id.toLowerCase() === targetAccount),
+		);
 
-	const isEthereumNetworkMismatch = useMemo(() => {
-		if (!isEthereumAccount || account.isPlaceholder || !targetEvmChainId)
-			return false;
-		return targetEvmChainId !== connectedEvmChainId;
-	}, [account, connectedEvmChainId, isEthereumAccount, targetEvmChainId]);
+	const isEthereumNetworkMismatch =
+		isEthereumAccount &&
+		!account.isPlaceholder &&
+		!!targetEvmChainId &&
+		(needsApproval || targetEvmChainId !== connectedEvmChainId);
 
 	const onSwitchEthereumNetwork = useCallback(async () => {
 		if (
@@ -118,32 +115,23 @@ export const useTransactionEthereum = ({
 		)
 			return;
 
+		if (needsApproval) {
+			notifyError(
+				new Error(
+					`Disconnect and reconnect WalletConnect to approve this account on ${chain?.name}.`,
+				),
+			);
+			return;
+		}
+
 		try {
 			setIsSwitchingEthereumNetwork(true);
-
-			// WalletConnect sessions don't support the injected-wallet chain RPC
-			// methods (wallet_switchEthereumChain / wallet_addEthereumChain), so
-			// switch the active network through AppKit instead.
-			if (walletConnectAppKit) {
-				const network = getEvmAppKitNetwork(targetEvmChainId);
-				if (!network)
-					throw new Error(
-						`No AppKit network configured for chain ${targetEvmChainId}`,
-					);
-				await walletConnectAppKit.switchNetwork(network, {
-					throwOnFailure: true,
-				});
-				return;
-			}
 
 			await account.client.switchChain({ id: targetEvmChainId });
 		} catch (switchError) {
 			if (isUserRejection(switchError)) return;
 
-			// WalletConnect can't switch from the dapp, or the injected wallet
-			// reported the switch method as unsupported: ask the user to switch
-			// manually rather than surfacing a raw RPC error.
-			if (walletConnectAppKit || isUnsupportedSwitch(switchError)) {
+			if (walletConnect || isUnsupportedSwitch(switchError)) {
 				notifyError(
 					new Error(
 						`Couldn't switch your wallet to ${
@@ -186,7 +174,8 @@ export const useTransactionEthereum = ({
 	}, [
 		account,
 		readWalletChainId,
-		walletConnectAppKit,
+		walletConnect,
+		needsApproval,
 		chain?.evmBlockExplorers,
 		chain?.evmRpcUrl,
 		chain?.name,
