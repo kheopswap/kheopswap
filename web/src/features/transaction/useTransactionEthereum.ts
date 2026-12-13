@@ -1,4 +1,10 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import {
+	useCallback,
+	useEffect,
+	useMemo,
+	useState,
+	useSyncExternalStore,
+} from "react";
 import { isWalletConnectWallet, useWallets } from "../../common/kheopskit";
 import { useNativeToken } from "../../hooks/useNativeToken";
 import { useWalletAccount } from "../../hooks/useWalletAccount";
@@ -90,16 +96,29 @@ export const useTransactionEthereum = ({
 	}, [account, walletChain]);
 
 	const wallet = wallets.find((w) => w.id === account?.walletId);
-	const walletConnect = wallet && isWalletConnectWallet(wallet) ? wallet : null;
-	const targetAccount = `eip155:${targetEvmChainId}:${account?.address.toLowerCase()}`;
-	const needsApproval =
-		!!walletConnect &&
-		!walletConnect.isPlaceholder &&
-		!Object.values(walletConnect.provider.session?.namespaces ?? {}).some(
+	const walletConnect =
+		isEthereumAccount &&
+		wallet &&
+		isWalletConnectWallet(wallet) &&
+		!wallet.isPlaceholder
+			? wallet.provider
+			: null;
+	const subscribeToSession = useCallback(
+		(onChange: () => void) => {
+			walletConnect?.on("session_update", onChange);
+			return () => walletConnect?.off("session_update", onChange);
+		},
+		[walletConnect],
+	);
+	const needsApproval = useSyncExternalStore(subscribeToSession, () => {
+		if (!walletConnect || !targetEvmChainId || !account) return false;
+		const targetAccount = `eip155:${targetEvmChainId}:${account.address.toLowerCase()}`;
+		return !Object.values(walletConnect.session?.namespaces ?? {}).some(
 			({ accounts, methods }) =>
 				methods?.includes("eth_sendTransaction") &&
 				accounts?.some((id) => id.toLowerCase() === targetAccount),
 		);
+	});
 
 	const isEthereumNetworkMismatch =
 		isEthereumAccount &&

@@ -1,9 +1,11 @@
-import { act, renderHook, waitFor } from "@testing-library/react";
+import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { getChainById } from "../../registry/chains/chains";
 import { notifyError } from "../../utils/notifyError";
 import { useTransactionEthereum } from "./useTransactionEthereum";
 
 const wallet = vi.hoisted(() => ({
+	listeners: new Set<() => void>(),
 	chainId: undefined as number | undefined,
 	reportedChainId: 1,
 	isPlaceholder: false,
@@ -40,16 +42,22 @@ vi.mock("../../hooks/useWalletAccount", () => {
 	};
 });
 
+const provider = {
+	get session() {
+		return wallet.session;
+	},
+	on: (event: string, listener: () => void) => {
+		if (event === "session_update") wallet.listeners.add(listener);
+	},
+	off: (event: string, listener: () => void) => {
+		if (event === "session_update") wallet.listeners.delete(listener);
+	},
+};
+
 vi.mock("../../common/kheopskit", () => ({
 	useWallets: () => ({
 		wallets: wallet.session
-			? [
-					{
-						id: "wallet",
-						type: "walletconnect",
-						provider: { session: wallet.session },
-					},
-				]
+			? [{ id: "wallet", type: "walletconnect", provider }]
 			: [],
 	}),
 	isWalletConnectWallet: (w: { type: string }) => w.type === "walletconnect",
@@ -64,7 +72,7 @@ vi.mock("../../hooks/useNativeToken", () => ({
 const renderEthereum = (chainId: "pah" | "kah" | "wah" = "pah") =>
 	renderHook(() => useTransactionEthereum({ signer: "ethereum:0x1", chainId }));
 
-const targetChainId = () => renderEthereum().result.current.targetEvmChainId;
+const targetChainId = () => getChainById("pah").evmChainId;
 
 describe("useTransactionEthereum network mismatch", () => {
 	beforeEach(() => {
@@ -85,7 +93,7 @@ describe("useTransactionEthereum network mismatch", () => {
 	});
 
 	it("reads the chain from the wallet when it has not reported one", async () => {
-		wallet.reportedChainId = targetChainId() as number;
+		wallet.reportedChainId = targetChainId();
 		const { result } = renderEthereum();
 		await waitFor(() =>
 			expect(result.current.isEthereumNetworkMismatch).toBe(false),
@@ -94,7 +102,7 @@ describe("useTransactionEthereum network mismatch", () => {
 	});
 
 	it("forgets the read chain when the wallet reports no chain again", async () => {
-		wallet.reportedChainId = targetChainId() as number;
+		wallet.reportedChainId = targetChainId();
 		const { result, rerender } = renderEthereum();
 		await waitFor(() =>
 			expect(result.current.isEthereumNetworkMismatch).toBe(false),
@@ -114,7 +122,7 @@ describe("useTransactionEthereum network mismatch", () => {
 		await waitFor(() => expect(wallet.getChainId).toHaveBeenCalled());
 		expect(result.current.isEthereumNetworkMismatch).toBe(true);
 
-		wallet.reportedChainId = targetChainId() as number;
+		wallet.reportedChainId = targetChainId();
 		await act(() => result.current.onSwitchEthereumNetwork());
 
 		expect(wallet.switchChain).toHaveBeenCalledWith({
@@ -199,6 +207,7 @@ describe("WalletConnect Ethereum networks", () => {
 	});
 
 	afterEach(() => {
+		cleanup();
 		wallet.session = undefined;
 	});
 
@@ -239,6 +248,24 @@ describe("WalletConnect Ethereum networks", () => {
 		expect(renderEthereum().result.current.isEthereumNetworkMismatch).toBe(
 			true,
 		);
+	});
+
+	it("tracks permission changes without an account or network change", () => {
+		wallet.chainId = targetChainId();
+		const accounts = [`eip155:${wallet.chainId}:${address}`];
+		const { result, unmount } = renderEthereum();
+		const update = (methods: string[]) =>
+			act(() => {
+				wallet.session = session(accounts, methods);
+				for (const listener of wallet.listeners) listener();
+			});
+		expect(result.current.isEthereumNetworkMismatch).toBe(false);
+		update(["personal_sign"]);
+		expect(result.current.isEthereumNetworkMismatch).toBe(true);
+		update(["eth_sendTransaction"]);
+		expect(result.current.isEthereumNetworkMismatch).toBe(false);
+		unmount();
+		expect(wallet.listeners.size).toBe(0);
 	});
 
 	it("never asks WalletConnect to add a network after a failed switch", async () => {
