@@ -229,14 +229,14 @@ importers:
         specifier: 7.0.1
         version: 7.0.1(@kheopskit/core@7.0.1(@walletconnect/universal-provider@2.26.1(typescript@7.0.2)(zod@4.6.7))(mipd@0.0.7(typescript@7.0.2))(polkadot-api@3.3.1(esbuild@0.28.2)(rxjs@7.8.2))(rxjs@7.8.2)(viem@2.58.13(typescript@7.0.2)(zod@4.6.7)))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
       '@maskito/core':
-        specifier: ^5.7.0
-        version: 5.7.0
+        specifier: 5.6.1
+        version: 5.6.1
       '@maskito/kit':
-        specifier: ^5.7.0
-        version: 5.7.0(@maskito/core@5.7.0)
+        specifier: 5.6.1
+        version: 5.6.1(@maskito/core@5.6.1)
       '@maskito/react':
-        specifier: ^5.7.0
-        version: 5.7.0(@maskito/core@5.7.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 5.6.1
+        version: 5.6.1(@maskito/core@5.6.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@noble/hashes':
         specifier: ^2.5.0
         version: 2.5.0
@@ -972,18 +972,18 @@ packages:
       react-dom: '>=18.0.0'
       rxjs: '>=7.0.0'
 
-  '@maskito/core@5.7.0':
-    resolution: {integrity: sha512-HXJ0n1HsqAgCtCX+/1mvQiFSdr9CH0KNAyQznUy0lEZ7X8HW0ebbqE/+dR+HYlxrq/Q75EZzCk05xOu1hvhVXA==}
+  '@maskito/core@5.6.1':
+    resolution: {integrity: sha512-P5XKR1wwkTLagzyH79ZE6TfQI20IR+eHeP8hoKrfqlr99luLo1QYTux9OFPvIH+o2GGzCkIBbgwYaquunZlC1Q==}
 
-  '@maskito/kit@5.7.0':
-    resolution: {integrity: sha512-knRLHjbFmum2L/LkxATE7HOZCGZh9kNRUDL5qKHEKYKZmJ41HucWN+pt+yzHRde4shpg5qxjVYkmH1RA0yRjTQ==}
+  '@maskito/kit@5.6.1':
+    resolution: {integrity: sha512-iFGbJpXkagGzLPgxnneTZaV5YAUfSNBAc+y3SgdSYWY4fGJpZvzwVTLmHIngyEHPsd0VzIV9DcXKuzFnIkZfiA==}
     peerDependencies:
-      '@maskito/core': ^5.7.0
+      '@maskito/core': ^5.6.1
 
-  '@maskito/react@5.7.0':
-    resolution: {integrity: sha512-h3VNyo+h4nB4OwRNqib+wbkp2Naci/BUE8nX5w+lTyRUOOvQCsX5xVoMIX8+1D3XW2foaJyH1zW1y7tLdXBA5Q==}
+  '@maskito/react@5.6.1':
+    resolution: {integrity: sha512-Q1NZkt5yVHy+5Zx7/l/Nzk5I8NU0r8QT9F88i8dBu3v6/XcyxpGWLBifhPlM86DZpBUn2HSrADzVMrRM3WtaIw==}
     peerDependencies:
-      '@maskito/core': ^5.7.0
+      '@maskito/core': ^5.6.1
       react: '>=16.8'
       react-dom: '>=16.8'
 
@@ -4049,15 +4049,15 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
       rxjs: 7.8.2
 
-  '@maskito/core@5.7.0': {}
+  '@maskito/core@5.6.1': {}
 
-  '@maskito/kit@5.7.0(@maskito/core@5.7.0)':
+  '@maskito/kit@5.6.1(@maskito/core@5.6.1)':
     dependencies:
-      '@maskito/core': 5.7.0
+      '@maskito/core': 5.6.1
 
-  '@maskito/react@5.7.0(@maskito/core@5.7.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@maskito/react@5.6.1(@maskito/core@5.6.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@maskito/core': 5.7.0
+      '@maskito/core': 5.6.1
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
