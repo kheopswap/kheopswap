@@ -15,13 +15,9 @@ minimumReleaseAgeExclude:
   # first-party: published by this repo's owner, so the buffer against a compromised third-party publisher does not apply
   - "@kheopskit/*"
 
-overrides:
-  # GHSA-ggr8-5vv4-36mx (high), patched >=8.0.0. write-package, used only by the papi CLI that
-  # polkadot-api ships, still declares ^7.1.0.
-  "deepmerge-ts@<8.0.0": "^8.0.0"
-
 # The numeric-ids middleware rewrote the id on the caller's request object. After a reconnect the
 # proxy resent that object with the old connection's number, so the reply never reached its caller
-# and the chain stalled (e.g. a node that stops every chainHead follow). 0.4.3 still has it.
+# and the chain stalled (e.g. a node that stops every chainHead follow). 0.4.4 fixes it upstream:
+# drop this patch once a polkadot-api release that depends on 0.4.4 clears minimumReleaseAge.
 patchedDependencies:
-  "@polkadot-api/ws-middleware@0.4.2": patches/@polkadot-api__ws-middleware@0.4.2.patch
+  "@polkadot-api/ws-middleware@0.4.3": patches/@polkadot-api__ws-middleware@0.4.3.patch
