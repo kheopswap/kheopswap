@@ -6,7 +6,7 @@
       "wsUrl": "wss://dot-rpc.stakeworld.io/assethub",
       "metadata": ".papi/scale/pah.scale",
       "genesis": "0x68d56f15f85d3136970ec16946040bc1752654e906147f7e43e9d539d7c3de2f",
-      "codeHash": "0x5b9c371580ba56cbd513442d2b47008edfd90902b7912596c7ff765e5ad50ce4"
+      "codeHash": "0x2a665e8eacaf8418d5dfdcc4548db54753b3e2dc4f8fc8d4ba5659c88eb90108"
     },
     "kah": {
       "wsUrl": "wss://kusama-asset-hub-rpc.polkadot.io",
