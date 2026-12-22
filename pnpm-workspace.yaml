@@ -11,13 +11,3 @@ engineStrict: true
 # don't install NPM dependencies which were published less than 3 days ago
 # provides some buffer time for the package maintainer / wider community to detect and publicise malicious package versions
 minimumReleaseAge: 4320
-minimumReleaseAgeExclude:
-  # first-party: published by this repo's owner, so the buffer against a compromised third-party publisher does not apply
-  - "@kheopskit/*"
-
-# The numeric-ids middleware rewrote the id on the caller's request object. After a reconnect the
-# proxy resent that object with the old connection's number, so the reply never reached its caller
-# and the chain stalled (e.g. a node that stops every chainHead follow). 0.4.4 fixes it upstream:
-# drop this patch once a polkadot-api release that depends on 0.4.4 clears minimumReleaseAge.
-patchedDependencies:
-  "@polkadot-api/ws-middleware@0.4.3": patches/@polkadot-api__ws-middleware@0.4.3.patch

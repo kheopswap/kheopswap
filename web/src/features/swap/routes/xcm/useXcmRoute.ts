@@ -71,9 +71,7 @@ export type XcmDestinationSwapDetails = XcmPathSwapDetails & {
 };
 
 export type XcmRouteDetails =
-	| XcmTransferDetails
-	| XcmSwapDetails
-	| XcmDestinationSwapDetails;
+	XcmTransferDetails | XcmSwapDetails | XcmDestinationSwapDetails;
 
 export type XcmSwapFollowUpData = XcmTransferFollowUpData & {
 	swap: {

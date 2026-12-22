@@ -184,8 +184,7 @@ type Location = {
 	};
 };
 type DryRunResult<T> =
-	| { success: true; value: T }
-	| { success: false; value: unknown };
+	{ success: true; value: T } | { success: false; value: unknown };
 type CallDryRun = DryRunResult<{
 	execution_result:
 		| { success: true; value: unknown }

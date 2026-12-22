@@ -5,8 +5,7 @@ import type { TokenId } from "../../../registry/tokens/types";
 type XcmTransferType = "LocalReserve" | "DestinationReserve" | "Teleport";
 
 type XcmLaneSpec =
-	| { kind: "relay"; transferType: XcmTransferType }
-	| { kind: "bridge" };
+	{ kind: "relay"; transferType: XcmTransferType } | { kind: "bridge" };
 
 const XCM_LANES = {
 	pah: {

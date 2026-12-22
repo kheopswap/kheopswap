@@ -221,8 +221,7 @@ type VersionedLocation = {
 	};
 };
 type DryRunResult<T> =
-	| { success: true; value: T }
-	| { success: false; value: unknown };
+	{ success: true; value: T } | { success: false; value: unknown };
 type OriginDryRun = DryRunResult<{
 	execution_result: { success: boolean };
 	emitted_events: Event[];
