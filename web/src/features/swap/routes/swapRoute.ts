@@ -80,9 +80,7 @@ export type XcmDestinationSwapRoute = XcmDestinationSwapLane & {
 };
 
 export type XcmRoute =
-	| XcmTransferRoute
-	| XcmSwapRoute
-	| XcmDestinationSwapRoute;
+	XcmTransferRoute | XcmSwapRoute | XcmDestinationSwapRoute;
 
 export type SwapRoute = AmmSwapRoute | XcmRoute;
 

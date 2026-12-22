@@ -48,12 +48,7 @@ export type ForeignMetadataEntry<
 };
 
 export type HydrationAssetType =
-	| "Token"
-	| "External"
-	| "XYK"
-	| "StableSwap"
-	| "Bond"
-	| "Erc20";
+	"Token" | "External" | "XYK" | "StableSwap" | "Bond" | "Erc20";
 
 export type HydrationAssetEntry = {
 	keyArgs: [number];

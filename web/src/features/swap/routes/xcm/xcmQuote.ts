@@ -83,8 +83,7 @@ export type XcmQuoteResult =
 type OriginLeg = { message: XcmVersionedXcm; sent: bigint };
 
 export type Parsed<T> =
-	| { success: true; value: T }
-	| { success: false; failure: XcmQuoteFailure };
+	{ success: true; value: T } | { success: false; failure: XcmQuoteFailure };
 
 const INSUFFICIENT_BALANCE =
 	"Insufficient balance to cover the transfer and its fees";
