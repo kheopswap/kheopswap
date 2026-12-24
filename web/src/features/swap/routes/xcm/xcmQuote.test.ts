@@ -2,6 +2,7 @@ import {
 	XcmV5Instruction,
 	XcmV5Junction,
 	XcmV5Junctions,
+	XcmV5NetworkId,
 	XcmVersionedLocation,
 	XcmVersionedXcm,
 } from "@polkadot-api/descriptors";
@@ -331,6 +332,62 @@ describe("parseDestinationDryRun", () => {
 			failure: {
 				kind: "destination-rejected",
 				reason: "FailedToTransactAsset",
+				assetsTrapped: true,
+			},
+		});
+	});
+
+	it("reports trapped assets when Kusama Asset Hub burns an amount too small to trap", () => {
+		const bridgedDot = {
+			parents: 2,
+			interior: XcmV5Junctions.X1(
+				XcmV5Junction.GlobalConsensus(XcmV5NetworkId.Polkadot()),
+			),
+		};
+		const parsed = parseDestinationDryRun(
+			{
+				success: true,
+				value: {
+					execution_result: {
+						type: "Incomplete",
+						value: {
+							used: { ref_time: 3_752_357_000n, proof_size: 95_552n },
+							error: {
+								index: 5,
+								error: { type: "TooExpensive", value: undefined },
+							},
+						},
+					},
+					emitted_events: [
+						{
+							type: "PolkadotXcm",
+							value: {
+								type: "AssetsTrapFailed",
+								value: {
+									hash: "0xbd865de4242f94caa4988a9403a29c51bedec710ce392e11d83274badc134013",
+									origin: {
+										parents: 1,
+										interior: XcmV5Junctions.X1(XcmV5Junction.Parachain(1002)),
+									},
+									asset: {
+										id: bridgedDot,
+										fun: { type: "Fungible", value: 1000n },
+									},
+									error: { type: "FailedToTransactAsset", value: undefined },
+								},
+							},
+						},
+					],
+					forwarded_xcms: [],
+				},
+			},
+			{ tokenId: DOT_ON_KAH, beneficiary: dotPolkadotToKusama.beneficiary },
+		);
+		expect(parsed).toEqual({
+			success: false,
+			failure: {
+				kind: "destination-rejected",
+				reason: "TooExpensive",
 				assetsTrapped: true,
 			},
 		});
@@ -1016,21 +1073,21 @@ describe("between the Polkadot and Kusama Asset Hubs", () => {
 			ksmKusamaToPolkadot,
 			"native::kah",
 			KSM_ON_PAH,
-			99690799673n,
+			99632292531n,
 		],
 		[
 			"KSM to Kusama",
 			ksmPolkadotToKusama,
 			KSM_ON_PAH,
 			"native::kah",
-			99936618505n,
+			99530308046n,
 		],
 		[
 			"DOT to Kusama",
 			dotPolkadotToKusama,
 			"native::pah",
 			DOT_ON_KAH,
-			9996917156n,
+			9981571946n,
 		],
 		[
 			"DOT to Polkadot",
@@ -1067,10 +1124,10 @@ describe("between the Polkadot and Kusama Asset Hubs", () => {
 	};
 
 	it.each([
-		["Kusama", ksmKusamaToPolkadot, 3496641411n],
+		["Kusama", ksmKusamaToPolkadot, 3719827828n],
 		["Polkadot", ksmPolkadotToKusama, 376780428n],
 		["Polkadot", dotPolkadotToKusama, 377047092n],
-		["Kusama", dotKusamaToPolkadot, 3491308079n],
+		["Kusama", dotKusamaToPolkadot, 3714494496n],
 	])(
 		"reads the bridge fee %s Asset Hub charges in its native token, equal to the fees its dry run paid",
 		(_, fixture, expected) => {

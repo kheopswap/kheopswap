@@ -23,6 +23,7 @@ import { parseTokenId } from "../../registry/tokens/helpers";
 import type { Token, TokenAmount, TokenId } from "../../registry/tokens/types";
 import { bindSerialized } from "../../utils/bindSerialized";
 import type { TxEvents } from "../../utils/getErrorMessageFromTxEvents";
+import { isAssetsTrapped } from "../../utils/isAssetsTrapped";
 import {
 	getXcmDepositMatcher,
 	type XcmDepositTarget,
@@ -104,9 +105,6 @@ const sumDeposits = (events: TxEvents, target: XcmDepositTarget) => {
 	const getDeposit = getXcmDepositMatcher(target);
 	return events.reduce((sum, event) => sum + getDeposit(event), 0n);
 };
-
-const isAssetsTrapped = ({ type, value }: TxEvents[number]) =>
-	type === "PolkadotXcm" && value.type === "AssetsTrapped";
 
 export const findArrival = (
 	blockEvents: TxEvents,

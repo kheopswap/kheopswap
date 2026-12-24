@@ -7,6 +7,7 @@ import { getTokenId, parseTokenId } from "../../../../registry/tokens/helpers";
 import type { TokenAmount, TokenId } from "../../../../registry/tokens/types";
 import { formatTxError } from "../../../../utils/getErrorMessageFromTxEvents";
 import { getNativeToken } from "../../../../utils/getNativeToken";
+import { isAssetsTrapped } from "../../../../utils/isAssetsTrapped";
 import {
 	getXcmDepositMatcher,
 	type XcmDepositTarget,
@@ -191,11 +192,7 @@ const getXcmRejection = ({ execution_result, emitted_events }: XcmExecution) =>
 					execution_result.type === "Incomplete"
 						? execution_result.value.error.error.type
 						: execution_result.value.error.type,
-				assetsTrapped: emitted_events.some(
-					(event) =>
-						event.type === "PolkadotXcm" &&
-						event.value.type === "AssetsTrapped",
-				),
+				assetsTrapped: emitted_events.some(isAssetsTrapped),
 			};
 
 export const parseHubDryRun = (

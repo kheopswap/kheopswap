@@ -100,9 +100,9 @@ describe("getXcmDepositMatcher", () => {
 			"KSM on Polkadot Asset Hub",
 			ksmKusamaToPolkadot,
 			KSM_ON_PAH,
-			99690799673n,
+			99632292531n,
 		],
-		["DOT on Kusama Asset Hub", dotPolkadotToKusama, DOT_ON_KAH, 9996917156n],
+		["DOT on Kusama Asset Hub", dotPolkadotToKusama, DOT_ON_KAH, 9981571946n],
 	])(
 		"counts the bridged %s deposited to the beneficiary, not the part swapped for the fee",
 		(_, fixture, tokenId, expected) => {
@@ -116,7 +116,7 @@ describe("getXcmDepositMatcher", () => {
 	);
 
 	it.each([
-		["KSM", ksmPolkadotToKusama, "native::kah", 99936618505n],
+		["KSM", ksmPolkadotToKusama, "native::kah", 99530308046n],
 		["DOT", dotKusamaToPolkadot, "native::pah", 9990523408n],
 	])(
 		"counts the %s released to the beneficiary on its own Asset Hub",

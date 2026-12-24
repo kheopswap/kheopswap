@@ -894,6 +894,21 @@ describe("arrival of a swap that failed on Asset Hub", () => {
 		expect(describeFailedArrival(arrival)).toBe("some assets trapped");
 	});
 
+	it("reports assets trapped when Asset Hub burned an amount too small to trap", () => {
+		const trapFailed = {
+			type: "PolkadotXcm",
+			value: { type: "AssetsTrapFailed", value: {} },
+		};
+
+		expect(
+			findArrival([trapFailed, processed(MESSAGE_ID, false)], {
+				messageId: MESSAGE_ID,
+				target,
+				returnTokenIds,
+			}),
+		).toEqual({ success: false, returned: [], trapped: true });
+	});
+
 	it("does not blame our message for assets another message trapped", () => {
 		const trapped = getFailedSwapBlock(usdtToPinkDust).events.filter(
 			({ type, value }) =>
