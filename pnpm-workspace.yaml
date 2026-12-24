@@ -11,3 +11,9 @@ engineStrict: true
 # don't install NPM dependencies which were published less than 3 days ago
 # provides some buffer time for the package maintainer / wider community to detect and publicise malicious package versions
 minimumReleaseAge: 4320
+
+overrides:
+  # WalletConnect 2.26.2 pins es-toolkit 1.45.1, which has a code injection flaw in `template` (GHSA-mc5p-3gj7-h877).
+  # 1.54.0 is the version the app itself resolves, so the bundle keeps a single copy.
+  # Remove once WalletConnect depends on es-toolkit >= 1.53.1.
+  es-toolkit@1.45.1: 1.54.0

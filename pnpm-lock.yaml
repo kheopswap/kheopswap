@@ -181,6 +181,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+overrides:
+  es-toolkit@1.45.1: 1.54.0
+
 importers:
 
   .:
@@ -2384,9 +2387,6 @@ packages:
 
   es-module-lexer@2.3.2:
     resolution: {integrity: sha512-poHGpORABojJJucnV9KbOavETW8lBVnphkW77ER5/BQ5Fz7oXSoCNek7IH3vR5nRjdsEz926ibFYX8KtLQmdyw==}
-
-  es-toolkit@1.45.1:
-    resolution: {integrity: sha512-/jhoOj/Fx+A+IIyDNOvO3TItGmlMKhtX8ISAHKE90c4b/k1tqaqEZ+uUqfpU8DMnW5cgNJv606zS55jGvza0Xw==}
 
   es-toolkit@1.54.0:
     resolution: {integrity: sha512-FJGi3boRWj37yPXkjLxSJnz0NZoDrBZbmWFz1EBu4bi57oeiOubUrucPwm4TEF4z5G4RIfD28utqMrXa/evTNQ==}
@@ -4858,7 +4858,7 @@ snapshots:
       '@walletconnect/types': 2.26.2
       '@walletconnect/utils': 2.26.2(typescript@7.1.2)(zod@4.6.7)
       '@walletconnect/window-getters': 1.0.1
-      es-toolkit: 1.45.1
+      es-toolkit: 1.54.0
       events: 3.3.0
       uint8arrays: 3.1.1
     transitivePeerDependencies:
@@ -5062,7 +5062,7 @@ snapshots:
       '@walletconnect/sign-client': 2.26.2(typescript@7.1.2)(zod@4.6.7)
       '@walletconnect/types': 2.26.2
       '@walletconnect/utils': 2.26.2(typescript@7.1.2)(zod@4.6.7)
-      es-toolkit: 1.45.1
+      es-toolkit: 1.54.0
       events: 3.3.0
     transitivePeerDependencies:
       - '@azure/app-configuration'
@@ -5329,8 +5329,6 @@ snapshots:
   es-module-lexer@1.7.0: {}
 
   es-module-lexer@2.3.2: {}
-
-  es-toolkit@1.45.1: {}
 
   es-toolkit@1.54.0: {}
 
