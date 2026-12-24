@@ -15,7 +15,7 @@ pnpm install
 pnpm dev
 ```
 
-A daily workflow opens a `Runtime upgrade on <chain>` issue for each chain whose runtime differs from the committed metadata.
+A daily workflow opens one `Runtime upgrades` issue that lists every chain whose runtime differs from the committed metadata, and updates it while it stays open.
 
 ## Brand assets
 

@@ -31,7 +31,7 @@ Update this file and `README.md` when your change makes them wrong.
 
 ## Runtime upgrades
 
-Chains upgrade their runtime often, and a daily workflow opens a `Runtime upgrade on <chain>` issue for each one. To handle it, run `pnpm papi update <chain>`. It fetches the new metadata into `.papi/scale/<chain>.scale`, records the new `codeHash` in `.papi/polkadot-api.json` and regenerates the descriptors. Commit every changed file under `.papi/`.
+Chains upgrade their runtime often, and a daily workflow lists every upgraded chain in one `Runtime upgrades` issue, which it updates while the issue stays open. To handle it, update all the listed chains in one PR with `pnpm papi update <chain>,<chain>`. It fetches the new metadata into `.papi/scale/<chain>.scale`, records each new `codeHash` in `.papi/polkadot-api.json` and regenerates the descriptors. Commit every changed file under `.papi/`.
 
 Most upgrades need nothing else. If `pnpm typecheck` still passes, the typed API the app uses did not change.
 

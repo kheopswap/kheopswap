@@ -39,23 +39,43 @@ jobs:
       # an unreachable endpoint makes papi retry forever, so each chain gets its own timeout
       - name: Update metadata
         run: |
-          failed=0
+          touch "$RUNNER_TEMP/unreachable"
           for chain in $(jq -r '.entries | keys[]' .papi/polkadot-api.json); do
-            timeout 2m node_modules/.bin/papi update "$chain" --skip-codegen || { echo "::error::Could not fetch $chain metadata"; failed=1; }
+            timeout 2m node_modules/.bin/papi update "$chain" --skip-codegen || { echo "::error::Could not fetch $chain metadata"; echo "$chain" >> "$RUNNER_TEMP/unreachable"; }
           done
-          exit $failed
+          [ ! -s "$RUNNER_TEMP/unreachable" ]
 
-      - name: Open an issue per upgraded chain
+      - name: Open or update the runtime upgrades issue
         if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          open_titles=$(gh issue list --state open --limit 500 --json title --jq '.[].title')
-          for chain in $(git diff --name-only -- .papi/scale | xargs -r -n1 basename -s .scale); do
-            title="Runtime upgrade on $chain"
-            if grep -qxF "$title" <<< "$open_titles"; then
-              echo "already open: $title"
-            else
-              gh issue create --title "$title" --body "The $chain runtime changed since the committed metadata. Run \`pnpm papi update $chain\` and fix what breaks."
-            fi
-          done
+          title="Runtime upgrades"
+          issue=$(gh issue list --author "github-actions[bot]" --state open --limit 500 --json number,title,body --jq "map(select(.title == \"$title\")) | first // empty")
+          number=$(jq -r '.number' <<< "$issue")
+
+          # a chain that could not be fetched stays listed until a later run can compare it
+          chains=$({
+            git diff --name-only -- .papi/scale | xargs -r -n1 basename -s .scale
+            jq -r '.body' <<< "$issue" | grep -oP '^- `\K[^`]+' | grep -xFf "$RUNNER_TEMP/unreachable" || true
+          } | sort -u)
+          if [ -z "$chains" ]; then
+            echo "no runtime upgrade"
+            exit 0
+          fi
+
+          {
+            echo "The runtime of these chains changed since the committed metadata:"
+            echo
+            sed 's/.*/- `&`/' <<< "$chains"
+            echo
+            echo "Run \`pnpm papi update $(paste -sd, <<< "$chains")\` and fix what breaks."
+            echo
+            echo "The daily Runtime Upgrade workflow rewrites this description while the issue is open."
+          } > "$RUNNER_TEMP/body.md"
+
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh issue create --title "$title" --body-file "$RUNNER_TEMP/body.md"
+          fi
