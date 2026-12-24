@@ -1016,21 +1016,21 @@ describe("between the Polkadot and Kusama Asset Hubs", () => {
 			ksmKusamaToPolkadot,
 			"native::kah",
 			KSM_ON_PAH,
-			99690799673n,
+			99632292531n,
 		],
 		[
 			"KSM to Kusama",
 			ksmPolkadotToKusama,
 			KSM_ON_PAH,
 			"native::kah",
-			99936618505n,
+			99530308046n,
 		],
 		[
 			"DOT to Kusama",
 			dotPolkadotToKusama,
 			"native::pah",
 			DOT_ON_KAH,
-			9996917156n,
+			9981571946n,
 		],
 		[
 			"DOT to Polkadot",
@@ -1067,10 +1067,10 @@ describe("between the Polkadot and Kusama Asset Hubs", () => {
 	};
 
 	it.each([
-		["Kusama", ksmKusamaToPolkadot, 3496641411n],
+		["Kusama", ksmKusamaToPolkadot, 3719827828n],
 		["Polkadot", ksmPolkadotToKusama, 376780428n],
 		["Polkadot", dotPolkadotToKusama, 377047092n],
-		["Kusama", dotKusamaToPolkadot, 3491308079n],
+		["Kusama", dotKusamaToPolkadot, 3714494496n],
 	])(
 		"reads the bridge fee %s Asset Hub charges in its native token, equal to the fees its dry run paid",
 		(_, fixture, expected) => {

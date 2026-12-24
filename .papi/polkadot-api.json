@@ -12,7 +12,7 @@
       "wsUrl": "wss://kusama-asset-hub-rpc.polkadot.io",
       "metadata": ".papi/scale/kah.scale",
       "genesis": "0x48239ef607d7928874027a43a67689209727dfb3d3dc5e5b03a39bdc2eda771a",
-      "codeHash": "0xc879b9a4a6f3802b7d8328701faeeb7cacaa500c2f39754ccc8da5379c0d6611"
+      "codeHash": "0x889de90356d0b05195460bb4fea52ffcfe2ed49aeae31b865d9eb8b71c15a36c"
     },
     "wah": {
       "wsUrl": "wss://westend-asset-hub-rpc.polkadot.io",
