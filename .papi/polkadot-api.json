@@ -42,7 +42,7 @@
       "wsUrl": "wss://kusama-people-rpc.polkadot.io",
       "metadata": ".papi/scale/kpeople.scale",
       "genesis": "0xc1af4cb4eb3918e5db15086c0cc5ec17fb334f728b7c65dd44bfe1e174ff8b3f",
-      "codeHash": "0xf1244abc98398d10992deb448225c7d4d7bdea4080deb55042c8b809efae7252"
+      "codeHash": "0x5343c7b5ef923f7d7fd08a4d69b2a86121902ff096f1f918f875b75cdb5476c7"
     },
     "wpeople": {
       "wsUrl": "wss://westend-people-rpc.polkadot.io",
