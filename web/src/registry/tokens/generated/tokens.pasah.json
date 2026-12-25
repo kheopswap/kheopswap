@@ -6512,6 +6512,17 @@
 		"isSufficient": false
 	},
 	{
+		"id": "asset::pasah::50001077",
+		"type": "asset",
+		"chainId": "pasah",
+		"assetId": 50001077,
+		"symbol": "SHELL",
+		"decimals": 0,
+		"name": "Wildtide Shells",
+		"verified": false,
+		"isSufficient": false
+	},
+	{
 		"id": "asset::pasah::6",
 		"type": "asset",
 		"chainId": "pasah",
