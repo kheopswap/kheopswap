@@ -1507,6 +1507,17 @@
 		"isSufficient": false
 	},
 	{
+		"id": "asset::kah::50000015",
+		"type": "asset",
+		"chainId": "kah",
+		"assetId": 50000015,
+		"symbol": "STEST",
+		"decimals": 10,
+		"name": "Sentrav Test",
+		"verified": false,
+		"isSufficient": false
+	},
+	{
 		"id": "asset::kah::51",
 		"type": "asset",
 		"chainId": "kah",
@@ -3265,6 +3276,16 @@
 		"type": "pool-asset",
 		"chainId": "kah",
 		"poolAssetId": 18,
+		"symbol": "",
+		"decimals": 0,
+		"name": "",
+		"isSufficient": false
+	},
+	{
+		"id": "pool-asset::kah::19",
+		"type": "pool-asset",
+		"chainId": "kah",
+		"poolAssetId": 19,
 		"symbol": "",
 		"decimals": 0,
 		"name": "",
