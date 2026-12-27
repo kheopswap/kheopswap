@@ -1518,6 +1518,17 @@
 		"isSufficient": false
 	},
 	{
+		"id": "asset::kah::50000018",
+		"type": "asset",
+		"chainId": "kah",
+		"assetId": 50000018,
+		"symbol": "STEST4",
+		"decimals": 10,
+		"name": "Sentrav Test 4",
+		"verified": false,
+		"isSufficient": false
+	},
+	{
 		"id": "asset::kah::51",
 		"type": "asset",
 		"chainId": "kah",

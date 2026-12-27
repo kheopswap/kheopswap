@@ -6523,6 +6523,17 @@
 		"isSufficient": false
 	},
 	{
+		"id": "asset::pasah::50001078",
+		"type": "asset",
+		"chainId": "pasah",
+		"assetId": 50001078,
+		"symbol": "VTRY",
+		"decimals": 10,
+		"name": "Vesting trial",
+		"verified": false,
+		"isSufficient": false
+	},
+	{
 		"id": "asset::pasah::6",
 		"type": "asset",
 		"chainId": "pasah",
