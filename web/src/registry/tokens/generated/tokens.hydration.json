@@ -1698,7 +1698,6 @@
 		"symbol": "AJUN",
 		"decimals": 12,
 		"name": "Ajuna Network",
-		"logo": "/img/tokens/coingecko/ajuna-network-2.webp",
 		"location": {
 			"parents": 1,
 			"interior": {
@@ -1718,7 +1717,7 @@
 				]
 			}
 		},
-		"verified": true,
+		"verified": false,
 		"isSufficient": true
 	},
 	{
