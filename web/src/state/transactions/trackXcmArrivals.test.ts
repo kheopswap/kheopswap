@@ -100,9 +100,9 @@ describe("trackXcmArrivals over the bridge", () => {
 			"KSM on Polkadot Asset Hub",
 			ksmKusamaToPolkadot,
 			KSM_ON_PAH,
-			99632292531n,
+			98016502183n,
 		],
-		["DOT on Kusama Asset Hub", dotPolkadotToKusama, DOT_ON_KAH, 9981571946n],
+		["DOT on Kusama Asset Hub", dotPolkadotToKusama, DOT_ON_KAH, 9982065074n],
 	])(
 		"follows the message its origin sent until %s receives it",
 		(_, fixture, tokenId, received) => {
