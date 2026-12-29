@@ -6534,6 +6534,17 @@
 		"isSufficient": false
 	},
 	{
+		"id": "asset::pasah::50001080",
+		"type": "asset",
+		"chainId": "pasah",
+		"assetId": 50001080,
+		"symbol": "BRLTST",
+		"decimals": 6,
+		"name": "Brale signer test",
+		"verified": false,
+		"isSufficient": false
+	},
+	{
 		"id": "asset::pasah::6",
 		"type": "asset",
 		"chainId": "pasah",
