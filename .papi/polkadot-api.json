@@ -30,7 +30,7 @@
       "wsUrl": "wss://hydration-rpc.n.dwellir.com",
       "metadata": ".papi/scale/hydration.scale",
       "genesis": "0xafdc188f45c71dacbaa0b62e16a91f726c7b8699a9748cdf715459de6b7f366d",
-      "codeHash": "0xac05026a7d579a86f7b4c41be6fa7bf882c818f8d1f2c511f23cace3d5c63046"
+      "codeHash": "0x50a062bec8b5d11ee0a49399e27b85f7c690e155b66a62078d6b89539de204bf"
     },
     "ppeople": {
       "wsUrl": "wss://polkadot-people-rpc.polkadot.io",
