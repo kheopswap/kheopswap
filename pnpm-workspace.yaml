@@ -17,7 +17,7 @@ overrides:
   # 1.54.0 is the version the app itself resolves, so the bundle keeps a single copy.
   # Remove once WalletConnect depends on es-toolkit >= 1.53.1.
   es-toolkit@1.45.1: 1.54.0
-  # viem 2.58.18 and older pin ws 8.23.1, which has four denial of service flaws (GHSA-rx28-c24h-x234,
+  # viem 2.58.15 to 2.58.18 pin ws 8.23.1, which has four denial of service flaws (GHSA-rx28-c24h-x234,
   # GHSA-w7p6-25gg-jppr, GHSA-8862-65x6-997w, GHSA-25qv-j4h4-x525). Browsers use their own WebSocket, not ws.
   # Remove once viem depends on ws >= 8.23.4.
-  ws@8.23.1: ^8.23.4
+  viem>ws@8.23.1: ^8.23.4

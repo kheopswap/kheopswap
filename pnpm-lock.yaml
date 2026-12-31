@@ -183,7 +183,7 @@ settings:
 
 overrides:
   es-toolkit@1.45.1: 1.54.0
-  ws@8.23.1: ^8.23.4
+  viem>ws@8.23.1: ^8.23.4
 
 importers:
 
@@ -2546,7 +2546,7 @@ packages:
   isows@1.0.7:
     resolution: {integrity: sha512-I1fSfDCZL5P0v33sVqeTDSpcstAg/N+wF5HS033mogOVIp4B+oHC7oOCsA3axAbBSGTJ8QubbNmnIRN/h8U7hg==}
     peerDependencies:
-      ws: ^8.23.4
+      ws: '*'
 
   jiti@2.7.0:
     resolution: {integrity: sha512-AC/7JofJvZGrrneWNaEnJeOLUx+JlGt7tNa0wZiRPT4MY1wmfKjt2+6O2p2uz2+skll8OZZmJMNqeke7kKbNgQ==}
