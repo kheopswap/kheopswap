@@ -1518,6 +1518,17 @@
 		"isSufficient": false
 	},
 	{
+		"id": "asset::kah::50000019",
+		"type": "asset",
+		"chainId": "kah",
+		"assetId": 50000019,
+		"symbol": "PMDEVA",
+		"decimals": 6,
+		"name": "Polymesh Dev Test",
+		"verified": false,
+		"isSufficient": false
+	},
+	{
 		"id": "asset::kah::51",
 		"type": "asset",
 		"chainId": "kah",
