@@ -17,9 +17,12 @@ export const TransactionSubmitButton: FC<TransactionSubmitButtonProps> = ({
 		onSwitchEthereumNetwork,
 	} = useTransaction();
 
+	// Without distinct keys, React reuses the DOM node. When the switch completes during the click, the browser would
+	// then submit the form with that same click.
 	if (isEthereumNetworkMismatch) {
 		return (
 			<button
+				key="switch-network"
 				type="button"
 				className={Styles.primaryButton}
 				disabled={isSwitchingEthereumNetwork}
@@ -32,6 +35,7 @@ export const TransactionSubmitButton: FC<TransactionSubmitButtonProps> = ({
 
 	return (
 		<button
+			key="submit"
 			type="submit"
 			className={Styles.primaryButton}
 			disabled={disabled || !canSubmit}
